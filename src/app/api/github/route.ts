@@ -21,6 +21,8 @@ export async function GET() {
             weeks {
               contributionDays {
                 contributionCount
+                contributionLevel
+                weekday
                 date
               }
             }
