@@ -70,7 +70,7 @@ describe("social profile previews", () => {
     const xCard = await screen.findByRole("dialog", {
       name: "Abhishek Sonje on X",
     });
-    expect(xCard.querySelector('img[src*="xProfile"]')).toBeTruthy();
+    expect(xCard.querySelector('img[src*="profile.webp"]')).toBeTruthy();
     expect(xCard.querySelector('img[src*="xBanner"]')).toBeTruthy();
     await user.hover(
       screen.getByRole("link", { name: "Open LinkedIn profile" }),

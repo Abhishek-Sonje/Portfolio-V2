@@ -13,7 +13,7 @@ export const BIO =
 export const HERO = {
   name: "Abhishek Sonje",
   tagline: "Full-Stack Developer & Builder",
-  avatarSrc: "/avatar1.png",
+  avatarSrc: "/profile.webp",
 };
 
 export const RESUME_URL =
@@ -79,7 +79,7 @@ export const SOCIAL_LINKS = [
     handle: "@Abhi_SDev",
     description: "Teaching Claude how to code",
     preview: {
-      avatarSrc: "/xProfile.webp",
+      avatarSrc: HERO.avatarSrc,
       bannerSrc: "/xBanner.webp",
       bannerAlt: "",
       bannerPosition: "center",
