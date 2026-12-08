@@ -1,0 +1,10 @@
+.glass {
+  --edge-fade: min(4%, 1.5rem);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--edge-fade),
+    black calc(100% - var(--edge-fade)),
+    transparent
+  );
+}

@@ -17,7 +17,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="-mx-5 scroll-mt-24 border-t px-5 py-8 sm:-mx-8 sm:px-8 sm:py-10"
+      className="scroll-mt-24 py-9 sm:py-11"
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>

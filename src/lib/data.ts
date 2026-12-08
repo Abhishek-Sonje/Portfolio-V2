@@ -88,10 +88,11 @@ export const SOCIAL_LINKS = [
 ] as const satisfies readonly SocialLink[];
 
 export const NAVIGATION = [
-  { id: "experience", label: "Work" },
-  { id: "projects", label: "Projects" },
-  { id: "articles", label: "Articles" },
-  { id: "contact", label: "Contact" },
+  { href: "#intro", label: "Home" },
+  { href: "#experience", label: "Work" },
+  { href: "#projects", label: "Projects" },
+  { href: "#articles", label: "Blog" },
+  { href: RESUME_URL, label: "Resume" },
 ] as const;
 
 export const FOOTER_QUOTE = {

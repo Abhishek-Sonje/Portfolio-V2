@@ -5,7 +5,7 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-3xl px-5 pb-8 sm:px-8">
+    <footer className="mx-auto w-full max-w-3xl px-5 pb-14 sm:px-8">
       <figure
         className={`${styles.quote} overflow-hidden rounded-lg border px-5 py-8 font-mono italic sm:px-6 sm:py-10`}
       >

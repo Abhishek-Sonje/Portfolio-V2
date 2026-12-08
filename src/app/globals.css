@@ -101,6 +101,19 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 
+  body::after {
+    position: fixed;
+    z-index: 20;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3rem;
+    content: "";
+    pointer-events: none;
+    background-color: color-mix(in oklab, var(--background) 85%, transparent);
+    backdrop-filter: blur(20px);
+    mask-image: linear-gradient(to bottom, transparent, black 90%);
+  }
+
   ::selection {
     background: var(--foreground);
     color: var(--background);
