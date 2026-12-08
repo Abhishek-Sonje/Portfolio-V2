@@ -144,7 +144,7 @@ export default function RootLayout({
             Skip to content
           </a>
           <Analytics />
-          <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col border-x border-border/70">
+          <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col">
             <Navbar />
             <main
               id="main-content"
