@@ -95,10 +95,8 @@ export const NAVIGATION = [
 ] as const;
 
 export const FOOTER_QUOTE = {
-  text: "Nothing great was ever achieved without enthusiasm.",
-  author: "Ralph Waldo Emerson",
-  work: "Circles",
-  source: "https://www.gutenberg.org/files/16643/16643-h/16643-h.htm",
+  text: "Do so much work it would be unreasonable for you not to succeed.",
+  author: "Alex Hormozi",
 };
 
 export const ARTICLES: Article[] = [

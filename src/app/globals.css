@@ -58,7 +58,7 @@
   --color-social-linkedin-soft: var(--social-linkedin-soft);
   --color-social-on-brand: var(--social-on-brand);
   --font-sans: var(--font-geist), sans-serif;
-  --font-serif: var(--font-lora), serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 0.25rem);
   --radius-sm: calc(var(--radius) - 0.5rem);

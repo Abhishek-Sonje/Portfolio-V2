@@ -1,0 +1,20 @@
+.quote {
+  position: relative;
+  isolation: isolate;
+}
+
+.quote::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--muted), var(--foreground) 10%) 0.7px,
+    transparent 1px
+  );
+  background-position: center bottom;
+  background-size: 7px 7px;
+  mask-image: linear-gradient(to top, black, transparent 50%);
+}

@@ -3,18 +3,11 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
-import { Lora, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { InteractionSounds } from "@/components/providers/interaction-sounds";
 import { SOCIAL_LINKS, STACK_ITEMS } from "@/lib/data";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
-
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-lora",
-  display: "swap",
-});
 
 const geist = Geist({
   subsets: ["latin"],
@@ -124,11 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${lora.variable} ${geist.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={geist.variable}>
       <head>
         {SOCIAL_LINKS.map((social) => (
           <link key={social.href} rel="me" href={social.href} />
