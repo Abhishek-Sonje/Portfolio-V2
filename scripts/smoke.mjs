@@ -37,10 +37,14 @@ assert.ok(document.querySelector('button[aria-label="Interface sounds"]'));
 assert.ok(
   document.querySelector('button[aria-label="Toggle light and dark theme"]'),
 );
-assert.ok(
-  document
-    .querySelector("blockquote[cite]")
-    ?.textContent.includes("enthusiasm"),
+const quote = document.querySelector("footer figure");
+assert.equal(
+  quote?.querySelector("blockquote")?.textContent.trim(),
+  "“Do so much work it would be unreasonable for you not to succeed.”",
+);
+assert.equal(
+  quote?.querySelector("figcaption")?.textContent.trim(),
+  "Alex Hormozi",
 );
 assert.ok(document.querySelector('meta[property="og:image"]'));
 assert.ok(
