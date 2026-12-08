@@ -15,7 +15,7 @@ export function Contact() {
         <Button asChild>
           <a href={`mailto:${PROFILE.email}`}>
             <Mail />
-            Say hello
+            Email me
             <ArrowUpRight />
           </a>
         </Button>

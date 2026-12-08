@@ -9,7 +9,7 @@ import { ProjectMedia } from "@/components/projects/project-media";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group/card flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
       <ProjectMedia project={project} />
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-semibold tracking-tight">{project.title}</h3>
@@ -17,22 +17,25 @@ function ProjectCard({ project }: { project: Project }) {
           {project.summary}
         </p>
         <details className="group/details mt-1">
-          <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-sm py-2 text-xs text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-sm py-2 text-sm text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
             Details
-            <ChevronDown className="size-3 transition-transform group-open/details:rotate-180" />
+            <ChevronDown
+              aria-hidden="true"
+              className="size-3 group-open/details:rotate-180 motion-safe:transition-transform"
+            />
           </summary>
           <p className="pb-3 text-sm leading-6 text-muted-foreground">
             {project.description}
           </p>
         </details>
-        <div className="mb-3 mt-2">
+        <div className="mt-2">
           <TechnologyList
             items={project.stack}
             label={`${project.title} technologies`}
             compact
           />
         </div>
-        <div className="mt-auto border-t pt-3">
+        <div className="mt-auto pt-4">
           <p className="mb-2 text-xs leading-5 text-link">
             {project.highlight}
           </p>
@@ -42,7 +45,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} source code`}
+                aria-label={`Source code for ${project.title}`}
               >
                 <FaGithub />
                 Source
@@ -54,9 +57,9 @@ function ProjectCard({ project }: { project: Project }) {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${project.title}`}
+                  aria-label={`Live site for ${project.title}`}
                 >
-                  Visit
+                  Live site
                   <ArrowUpRight />
                 </a>
               </Button>
@@ -73,7 +76,6 @@ export default function Projects() {
     <Section
       id="projects"
       title="Selected projects"
-      description="Tools and products I've built, from interface to infrastructure."
       action={
         <a
           href={`${PROFILE.github}?tab=repositories`}

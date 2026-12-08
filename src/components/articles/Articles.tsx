@@ -42,11 +42,7 @@ function ArticleCard({ article }: { article: Article }) {
 
 export default function Articles() {
   return (
-    <Section
-      id="articles"
-      title="Articles"
-      description="Notes on software and AI."
-    >
+    <Section id="articles" title="Blog">
       <div className="grid gap-5 sm:grid-cols-2">
         {ARTICLES.map((article) => (
           <ArticleCard key={article.href} article={article} />

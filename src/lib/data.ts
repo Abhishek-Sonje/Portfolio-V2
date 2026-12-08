@@ -8,11 +8,11 @@ import {
 } from "../types";
 
 export const BIO =
-  "A developer who likes to build. I work mainly with Next.js, TypeScript, and Node.js, but I’m always curious to explore new tools and techniques.";
+  "I love math and AI, and I enjoy reading, exploring creative ideas, and building useful things.";
 
 export const HERO = {
   name: "Abhishek Sonje",
-  tagline: "Full-Stack Developer & Builder",
+  tagline: "Engineer . Craftsman . Polymath",
   avatarSrc: "/profile.webp",
 };
 
@@ -23,11 +23,9 @@ export const PROFILE = {
   email: "work.abhishek036@gmail.com",
   github: "https://github.com/Abhishek-Sonje",
   source: "https://github.com/Abhishek-Sonje/Portfolio-V2",
-  introduction:
-    "I build web products, developer tools, and the systems behind them.",
-  contactHeading: "Have something in mind?",
+  contactHeading: "Contact",
   contactDescription:
-    "For a role, a collaboration, or a conversation about something you're building — my inbox is open.",
+    "I’m happy to talk about open roles, collaborations, or what you’re building.",
 };
 
 type SocialLink = {
@@ -118,13 +116,13 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Feb 2026 – Apr 2026",
     type: "Remote",
     points: [
-      "Built pixel-perfect Figma-to-code for Studio Mirae, an interior design client",
-      "Built horizontal scroll sections and scroll-jacked transitions",
-      "Built a stepper UI and a watermark SVG component",
-      "Set up custom Tailwind breakpoints for ipad-pro and desktop",
-      "Added Framer Motion animations across the site",
-      "Built auth flows with role-based protected routing",
-      "Handled Sanity CMS schema changes",
+      "Turned Figma designs into a website for Studio Mirae, an interior design client.",
+      "Implemented horizontal scrolling and scroll-driven transitions.",
+      "Built a stepper and a reusable SVG watermark component.",
+      "Set Tailwind breakpoints for iPad Pro and desktop layouts.",
+      "Added Framer Motion animations across the site.",
+      "Implemented authentication and restricted routes by user role.",
+      "Updated content schemas in Sanity CMS.",
     ],
     stack: [
       "Next.js",
@@ -143,9 +141,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Dec 2025 – Jan 2026",
     type: "Remote",
     points: [
-      "Shipped features across 3+ client projects end-to-end",
-      "Cut load times noticeably through lazy loading and code splitting",
-      "Worked directly with clients to translate requirements into working product",
+      "Delivered features across three or more client projects.",
+      "Reduced load times with lazy loading and code splitting.",
+      "Worked directly with clients to turn requirements into working features.",
     ],
     stack: ["React.js", "Next.js", "Node.js", "Vercel"],
     active: false,
@@ -155,25 +153,23 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const PROJECTS: Project[] = [
   {
     title: "Archie CLI",
-    summary:
-      "Architecture docs that stay in sync with your codebase, powered by an import graph and AI.",
+    summary: "A CLI that updates architecture docs as a codebase changes.",
     subtitle: "AI-Powered Architecture Docs",
     description:
-      "A CLI that keeps a codebase's ARCHITECTURE.md up to date on its own. Uses a two-prompt Gemini 1.5 Pro setup along with a static import dependency graph, so it only touches what actually changed. Published to npm, past 250 downloads.",
+      "Uses a static import graph and two prompts with Gemini 1.5 Pro to update only the affected parts of ARCHITECTURE.md. Published on npm and downloaded more than 250 times.",
     stack: ["TypeScript", "Node.js", "Gemini 1.5 Pro", "npm"],
     github: "https://github.com/Abhishek-Sonje/archie",
     live: "https://archie.abhisheksonje.online",
-    highlight: "250+ npm downloads · Flagship project",
+    highlight: "250+ npm downloads",
     image: "/projects/archieImg.webp",
     category: "Developer Tool",
   },
   {
     title: "ObserveKit",
-    summary:
-      "Self-hosted backend observability with an event pipeline built on ClickHouse and Redis.",
+    summary: "Self-hosted observability for backend services.",
     subtitle: "Backend Observability Platform",
     description:
-      "Self-hosted observability for backend services. Built on Fastify, with ClickHouse handling the event pipeline, Redis for the hot path, and Postgres (via Drizzle) for everything else. Runs in Docker Compose.",
+      "Built with Fastify. ClickHouse handles events, Redis serves the hot path, and Drizzle manages access to PostgreSQL. Runs with Docker Compose.",
     stack: [
       "Fastify",
       "ClickHouse",
@@ -183,18 +179,17 @@ export const PROJECTS: Project[] = [
       "Docker",
     ],
     github: "https://github.com/Abhishek-Sonje/observe-kit",
-    highlight: "Full observability stack, self-hosted",
+    highlight: "Runs with Docker Compose",
     live: null,
     image: "/projects/observeKitImg.webp",
     category: "Infrastructure",
   },
   {
     title: "Octo",
-    summary:
-      "Share a live terminal in the browser, with Go, WebSockets, and a tunnel relay.",
+    summary: "Share a live terminal session through the browser.",
     subtitle: "Browser-Based Terminal Sharing",
     description:
-      "A Go tool that lets you share a live terminal session through the browser. Runs on PTY under the hood, WebSocket for the connection, and a tunnel relay so it still works outside your local network. Started out as a project called Shelve before I renamed it.",
+      "A Go CLI runs the session in a pseudoterminal (PTY). WebSockets carry input and output, and a tunnel relay makes the session available outside the local network. The project was originally called Shelve.",
     stack: ["Go", "WebSocket", "PTY"],
     github: "https://github.com/Abhishek-Sonje/octo",
     live: null,
@@ -204,15 +199,14 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "ChalkAI",
-    summary:
-      "An interactive whiteboard where Gemini responds to what you draw in real time.",
+    summary: "Draw on a whiteboard and get a real-time response from Gemini.",
     subtitle: "AI-Powered Whiteboard",
     description:
-      "An interactive whiteboard where Gemini 2.5 Flash looks at what you draw and responds in real time.",
+      "The whiteboard uses tldraw for the canvas and Gemini 2.5 Flash to interpret what you draw.",
     stack: ["Next.js", "TypeScript", "Google Gemini AI", "tldraw"],
     github: "https://github.com/Abhishek-Sonje/ChalkAI",
     live: "https://chalk-ai.vercel.app",
-    highlight: "Gemini 2.5 Flash · Real-time AI",
+    highlight: "Gemini 2.5 Flash",
     image: "/projects/ChalkAi.webp",
     category: "AI-powered EdTech Tool",
     video: "https://youtu.be/Fqv5-POVw6s",
@@ -362,7 +356,7 @@ export const OPEN_SOURCE: OpenSourceContribution[] = [
     repoUrl: "https://github.com/sugarlabs/musicblocks",
     role: "Open Source Contributor",
     author: "Abhishek-Sonje",
-    mergedPRs: "5 Merged PRs",
+    mergedPRs: "26+ merged PRs",
     prUrl:
       "https://github.com/sugarlabs/musicblocks/pulls?q=is%3Apr+author%3AAbhishek-Sonje+is%3Amerged",
     stack: ["JavaScript", "HTML5 Canvas", "Web Audio API"],

@@ -6,11 +6,7 @@ import { MergedCount } from "@/components/opensource/merged-count";
 
 export default function OpenSource() {
   return (
-    <Section
-      id="open-source"
-      title="Open source"
-      description="Contributing to software beyond my own projects."
-    >
+    <Section id="open-source" title="Open source">
       {OPEN_SOURCE.map((item) => (
         <article key={item.repo} className="flex items-start gap-4">
           {item.logo && (

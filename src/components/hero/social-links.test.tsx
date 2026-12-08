@@ -122,6 +122,7 @@ describe("social profile previews", () => {
     const xCard = await screen.findByRole("dialog", {
       name: "Abhishek Sonje on X",
     });
+    await waitFor(() => expect(xCard).toBeVisible());
     expect(xCard.querySelector('img[src*="profile.webp"]')).toBeTruthy();
     expect(xCard.querySelector('img[src*="xBanner"]')).toBeTruthy();
     await user.hover(
@@ -157,7 +158,10 @@ describe("social profile previews", () => {
     const user = userEvent.setup();
     render(<SocialLinks />);
     await user.hover(screen.getByRole("link", { name: "Open GitHub profile" }));
-    await screen.findByRole("dialog", { name: "Abhishek Sonje on GitHub" });
+    const githubCard = await screen.findByRole("dialog", {
+      name: "Abhishek Sonje on GitHub",
+    });
+    await waitFor(() => expect(githubCard).toBeVisible());
 
     for (const label of ["LinkedIn", "X", "LinkedIn", "GitHub", "X"]) {
       await user.hover(

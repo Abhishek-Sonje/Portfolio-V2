@@ -130,8 +130,6 @@ ${HERO.tagline}
 
 ${BIO}
 
-${PROFILE.introduction}
-
 Canonical website: ${SITE_URL}
 
 ## Work experience

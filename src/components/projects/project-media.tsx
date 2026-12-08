@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { useId, useState } from "react";
+import { useId } from "react";
 import type { Project } from "@/types";
 import {
   Popover,
-  PopoverAnchor,
+  PopoverClose,
   PopoverContent,
+  PopoverTrigger,
 } from "@/components/ui/popover";
 
 type ProjectMediaData = Pick<
@@ -85,21 +86,17 @@ function Artwork({
 }) {
   return (
     <>
-      <span className="absolute inset-0 [--project-dot:rgba(0,0,0,0.28)] bg-[radial-gradient(circle,var(--project-dot)_0.7px,transparent_0.9px)] bg-[length:4px_4px] dark:[--project-dot:rgba(255,255,255,0.34)] opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-hover/media:opacity-60 group-focus-visible/media:opacity-60 group-hover/card:opacity-60" />
-      <span className="absolute bottom-[-1px] left-1/2 h-[84%] w-[88%] origin-bottom -translate-x-1/2 translate-y-1 scale-[0.86] overflow-hidden rounded-t-lg border-x border-t border-black/15 bg-black shadow-xl dark:border-white/15 dark:shadow-2xl transition-transform duration-500 ease-out motion-reduce:transition-none group-hover/media:translate-y-0 group-hover/media:scale-100 group-focus-visible/media:translate-y-0 group-focus-visible/media:scale-100 group-hover/card:translate-y-0 group-hover/card:scale-100">
-        <Image
-          src={project.image}
-          alt={`${project.title} preview`}
-          fill
-          sizes={imageSizes}
-          className="object-cover"
-        />
-      </span>
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes={imageSizes}
+        className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:pointer-fine:group-hover/media:scale-[1.025]"
+      />
       {hasVideo && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex size-11 translate-y-2 scale-90 items-center justify-center rounded-full border border-white/30 bg-white/90 text-black opacity-0 shadow-lg transition-[opacity,transform] duration-300 motion-reduce:transition-none group-hover/media:translate-y-0 group-hover/media:scale-100 group-hover/media:opacity-100 group-focus-visible/media:translate-y-0 group-focus-visible/media:scale-100 group-focus-visible/media:opacity-100 group-hover/card:translate-y-0 group-hover/card:scale-100 group-hover/card:opacity-100">
-            <Play className="ml-0.5 size-4 fill-current" />
-          </span>
+        <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md bg-background px-2.5 py-1.5 text-xs font-medium text-foreground">
+          <Play aria-hidden="true" className="size-3.5" />
+          Play demo
         </span>
       )}
     </>
@@ -107,11 +104,10 @@ function Artwork({
 }
 
 const mediaClassName =
-  "group/media relative block aspect-video w-full cursor-pointer overflow-hidden border-b bg-neutral-100 text-left dark:bg-neutral-950 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+  "group/media relative block aspect-video w-full cursor-pointer overflow-hidden bg-muted text-left outline-none after:pointer-events-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring";
 
 export function ProjectMedia({ project }: { project: ProjectMediaData }) {
   const videoTitleId = useId();
-  const [videoVisible, setVideoVisible] = useState(false);
   const youtubeEmbedUrl = getYouTubeEmbedUrl(project.video);
 
   if (!youtubeEmbedUrl) {
@@ -130,17 +126,16 @@ export function ProjectMedia({ project }: { project: ProjectMediaData }) {
   }
 
   return (
-    <Popover open={videoVisible} onOpenChange={setVideoVisible}>
-      <PopoverAnchor asChild>
+    <Popover>
+      <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`Play ${project.title} demo`}
+          aria-label={`Play demo for ${project.title}`}
           className={mediaClassName}
-          onClick={() => setVideoVisible(true)}
         >
           <Artwork project={project} hasVideo />
         </button>
-      </PopoverAnchor>
+      </PopoverTrigger>
       <PopoverContent
         side="top"
         sideOffset={12}
@@ -150,14 +145,13 @@ export function ProjectMedia({ project }: { project: ProjectMediaData }) {
         <h2 id={videoTitleId} className="sr-only">
           {project.title} demo
         </h2>
-        <button
+        <PopoverClose
           type="button"
           aria-label="Close video"
-          onClick={() => setVideoVisible(false)}
           className="absolute right-2 top-2 z-10 flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/75 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          <X className="size-4" />
-        </button>
+          <X aria-hidden="true" className="size-4" />
+        </PopoverClose>
         <iframe
           src={youtubeEmbedUrl}
           title={`${project.title} demo`}

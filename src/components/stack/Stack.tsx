@@ -4,11 +4,7 @@ import { TechnologyList } from "@/components/stack/technology-list";
 
 export default function Stack() {
   return (
-    <Section
-      id="stack"
-      title="Tools I work with"
-      description="The stack changes. The curiosity stays."
-    >
+    <Section id="stack" title="Tools I work with">
       <dl className="divide-y divide-border">
         {STACK_GROUPS.map((group) => (
           <div

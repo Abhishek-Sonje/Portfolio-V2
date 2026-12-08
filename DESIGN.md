@@ -6,11 +6,11 @@ User-pinned reference direction: a centered, restrained engineering portfolio. T
 
 ## Layout
 
-One 48rem outer column, with 1.25rem mobile and 2rem desktop gutters. Continuous 1px vertical borders frame the page, and horizontal section rules meet those borders. Navigation, introduction, sections, and footer share the same alignment. Text stays left aligned. Section padding is 32px mobile and 40px desktop, reduced from 48/64px after the user's density feedback. Project previews form two columns at sm and one below it. Cards show short summaries with native expandable details. Technology marks replace repeated text tags, retaining accessible names and tooltip labels.
+One 48rem outer column, with 1.25rem mobile and 2rem desktop gutters. Navigation, introduction, sections, and footer share the same alignment. Section padding of 36px on mobile and 44px on desktop separates the main sections. Project cards form two columns at sm and one below it. Each screenshot fills the top of its card. Cards show short summaries with native expandable details. Technology marks replace repeated text tags, retaining accessible names and tooltip labels.
 
 ## Typography and color
 
-Geist for readable interface and body text. Lora only for the closing literary quote. Neutral paper light theme and charcoal dark theme, with a restrained green accent for actionable links and contribution evidence. All colors are semantic CSS variables mapped through Tailwind's inline theme. No component-level hex colors.
+Geist for interface and body text, with italic monospace for the closing quote. Neutral paper light theme and charcoal dark theme, with a restrained green accent for actionable links and contribution evidence. Colors use semantic CSS variables mapped through Tailwind's inline theme.
 
 ## Interaction
 

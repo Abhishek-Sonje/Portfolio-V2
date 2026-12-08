@@ -18,7 +18,7 @@ describe("project media", () => {
       screen.getByRole("link", { name: "Explore Archie CLI" }),
     ).toHaveAttribute("href", "https://archie.abhisheksonje.online");
     expect(
-      screen.queryByRole("button", { name: "Play Archie CLI demo" }),
+      screen.queryByRole("button", { name: "Play demo for Archie CLI" }),
     ).not.toBeInTheDocument();
   });
 
@@ -43,9 +43,11 @@ describe("project media", () => {
       />,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: "Play Archie CLI demo" }),
-    );
+    const trigger = screen.getByRole("button", {
+      name: "Play demo for Archie CLI",
+    });
+    expect(screen.getByText("Play demo")).toBeVisible();
+    await user.click(trigger);
 
     expect(await screen.findByTitle("Archie CLI demo")).toHaveAttribute(
       "src",
@@ -53,6 +55,36 @@ describe("project media", () => {
     );
     expect(screen.getByRole("button", { name: "Close video" })).toBeVisible();
   });
+
+  it.each(["Escape", "Close video"])(
+    "returns focus to the demo trigger after closing with %s",
+    async (dismissal) => {
+      const user = userEvent.setup();
+      render(
+        <ProjectMedia
+          project={{ ...project, video: "https://youtu.be/M7lc1UVf-VE" }}
+        />,
+      );
+
+      const trigger = screen.getByRole("button", {
+        name: "Play demo for Archie CLI",
+      });
+      await user.tab();
+      expect(trigger).toHaveFocus();
+      await user.keyboard("{Enter}");
+      const close = await screen.findByRole("button", { name: "Close video" });
+      expect(close).toHaveFocus();
+
+      if (dismissal === "Escape") {
+        await user.keyboard("{Escape}");
+      } else {
+        await user.click(close);
+      }
+
+      expect(screen.queryByTitle("Archie CLI demo")).not.toBeInTheDocument();
+      expect(trigger).toHaveFocus();
+    },
+  );
 
   it("supports short, Shorts, and timestamped YouTube links", () => {
     expect(
@@ -72,7 +104,7 @@ describe("project media", () => {
     );
 
     expect(
-      screen.queryByRole("button", { name: "Play Archie CLI demo" }),
+      screen.queryByRole("button", { name: "Play demo for Archie CLI" }),
     ).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Explore Archie CLI" }),

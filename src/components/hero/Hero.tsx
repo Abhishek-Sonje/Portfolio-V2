@@ -6,7 +6,7 @@ import { SocialLinks } from "@/components/hero/social-links";
 
 export default function Hero() {
   return (
-    <header id="intro" className="scroll-mt-24 pb-10 pt-12 sm:pt-14">
+    <header id="intro" className="scroll-mt-24 pt-12 pb-8 sm:pt-14">
       <div className="flex items-center gap-5">
         <Image
           src={HERO.avatarSrc}
@@ -25,17 +25,14 @@ export default function Hero() {
           </p>
         </div>
       </div>
-      <p className="mt-7 max-w-xl text-lg font-medium leading-7 tracking-tight sm:text-xl sm:leading-8">
-        {PROFILE.introduction}
-      </p>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+      <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">
         {BIO}
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button asChild>
           <a href={`mailto:${PROFILE.email}`}>
             <Mail />
-            Get in touch
+            Email me
           </a>
         </Button>
         <Button asChild variant="outline">
@@ -56,7 +53,7 @@ export default function Hero() {
         className="mt-8 inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowDown className="size-3.5" />
-        Explore my work
+        Browse projects
       </a>
     </header>
   );

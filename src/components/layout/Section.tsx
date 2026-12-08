@@ -17,9 +17,11 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-24 py-9 sm:py-11"
+      className="scroll-mt-12 py-9 sm:py-11"
     >
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+      <div
+        className={`flex flex-wrap items-start justify-between gap-3 ${description ? "mb-6" : "mb-4 sm:mb-5"}`}
+      >
         <div>
           <h2
             id={`${id}-heading`}

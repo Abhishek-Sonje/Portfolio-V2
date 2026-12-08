@@ -11,15 +11,11 @@ import {
 
 export default function Experience() {
   return (
-    <Section
-      id="experience"
-      title="Experience"
-      description="Building for clients, learning with teams."
-    >
+    <Section id="experience" title="Experience">
       <Accordion type="single" collapsible>
         {EXPERIENCE.map((item) => (
           <AccordionItem key={item.company} value={item.company}>
-            <AccordionTrigger className="px-2">
+            <AccordionTrigger className="my-1 px-2 py-3">
               <span className="flex min-w-0 flex-1 items-center gap-4">
                 <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-card">
                   {item.logo ? (
