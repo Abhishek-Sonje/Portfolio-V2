@@ -17,7 +17,7 @@ export const HERO = {
 };
 
 export const RESUME_URL =
-  "https://drive.google.com/file/d/1givCRD9PDB1sjnno85lKSPRYDkx2lCk3/view?usp=drive_link";
+  "https://drive.google.com/file/d/1SDLsRYVLKaHJQ4XWMMzSI9Xacn3TcrqQ/view?usp=sharing";
 
 export const PROFILE = {
   email: "work.abhishek036@gmail.com",
