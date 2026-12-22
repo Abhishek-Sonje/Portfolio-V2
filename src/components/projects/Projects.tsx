@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { PROJECTS, PROFILE } from "@/lib/data";
 import Section from "@/components/layout/Section";
@@ -21,7 +21,7 @@ function ProjectLinks({ project }: { project: Project }) {
     {
       href: project.live,
       label: `Live site for ${project.title}`,
-      icon: Globe,
+      icon: ArrowUpRight,
     },
   ];
 

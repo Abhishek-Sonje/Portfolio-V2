@@ -166,6 +166,20 @@ export const PROJECTS: Project[] = [
     video: "https://youtu.be/aDCmT1u1_GU",
   },
   {
+    title: "ChalkAI",
+    summary: "Draw on a whiteboard and get a real-time response from Gemini.",
+    subtitle: "AI-Powered Whiteboard",
+    description:
+      "The whiteboard uses tldraw for the canvas and Gemini 2.5 Flash to interpret what you draw.",
+    stack: ["Next.js", "TypeScript", "Google Gemini AI", "tldraw"],
+    github: "https://github.com/Abhishek-Sonje/ChalkAI",
+    live: "https://chalk-ai.vercel.app",
+    highlight: "Gemini 2.5 Flash",
+    image: "/projects/ChalkAi.webp",
+    category: "AI-powered EdTech Tool",
+    video: "https://youtu.be/Fqv5-POVw6s",
+  },
+  {
     title: "Archie CLI",
     summary: "A CLI that updates architecture docs as a codebase changes.",
     subtitle: "AI-Powered Architecture Docs",
@@ -190,20 +204,6 @@ export const PROJECTS: Project[] = [
     highlight: "Built from scratch in WSL2",
     image: "/projects/octo.webp",
     category: "CLI Tool",
-  },
-  {
-    title: "ChalkAI",
-    summary: "Draw on a whiteboard and get a real-time response from Gemini.",
-    subtitle: "AI-Powered Whiteboard",
-    description:
-      "The whiteboard uses tldraw for the canvas and Gemini 2.5 Flash to interpret what you draw.",
-    stack: ["Next.js", "TypeScript", "Google Gemini AI", "tldraw"],
-    github: "https://github.com/Abhishek-Sonje/ChalkAI",
-    live: "https://chalk-ai.vercel.app",
-    highlight: "Gemini 2.5 Flash",
-    image: "/projects/ChalkAi.webp",
-    category: "AI-powered EdTech Tool",
-    video: "https://youtu.be/Fqv5-POVw6s",
   },
 ];
 

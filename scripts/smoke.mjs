@@ -19,16 +19,14 @@ for (const id of [
 ]) {
   assert.ok(document.getElementById(id), `Missing section: ${id}`);
 }
-assert.equal(document.querySelectorAll("#projects article").length, 4);
-const peekCard = document.querySelector("#projects article");
-assert.equal(peekCard?.querySelector("h3")?.textContent, "Peek");
+const cards = Array.from(document.querySelectorAll("#projects article"));
+assert.deepEqual(
+  cards.map((card) => card.querySelector("h3")?.textContent),
+  ["Peek", "ChalkAI", "Archie CLI", "Octo"],
+);
+const [peekCard] = cards;
 assert.ok(peekCard?.querySelector('button[aria-label="Play demo for Peek"]'));
 assert.ok(peekCard?.querySelector('img[src*="peek.png"]'));
-assert.ok(
-  !Array.from(document.querySelectorAll("#projects h3")).some(
-    (heading) => heading.textContent === "ObserveKit",
-  ),
-);
 assert.ok(
   document
     .getElementById("experience")
@@ -46,6 +44,12 @@ for (const label of ["Source code for Peek", "Live site for Peek"]) {
   assert.ok(link?.querySelector('svg[aria-hidden="true"]'));
   assert.equal(link.textContent.trim(), "");
 }
+assert.equal(
+  document.querySelectorAll(
+    '#projects a[aria-label^="Live site for "] svg.lucide-arrow-up-right',
+  ).length,
+  3,
+);
 assert.ok(
   document.querySelectorAll('#stack [role="img"][aria-label]').length > 20,
 );
