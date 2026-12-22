@@ -35,10 +35,17 @@ assert.ok(
     .compareDocumentPosition(document.getElementById("projects")) & 4,
   "Work must appear before projects",
 );
+assert.equal(document.querySelectorAll("#projects article details").length, 0);
 assert.equal(
-  document.querySelectorAll("#projects details:not([open])").length,
-  4,
+  document.querySelectorAll('#projects article [aria-label$=" technologies"]')
+    .length,
+  0,
 );
+for (const label of ["Source code for Peek", "Live site for Peek"]) {
+  const link = peekCard?.querySelector(`a[aria-label="${label}"]`);
+  assert.ok(link?.querySelector('svg[aria-hidden="true"]'));
+  assert.equal(link.textContent.trim(), "");
+}
 assert.ok(
   document.querySelectorAll('#stack [role="img"][aria-label]').length > 20,
 );

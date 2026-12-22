@@ -6,7 +6,7 @@ User-pinned reference direction: a centered, restrained engineering portfolio. T
 
 ## Layout
 
-One 48rem outer column, with 1.25rem mobile and 2rem desktop gutters. Navigation, introduction, sections, and footer share the same alignment. Section padding of 36px on mobile and 44px on desktop separates the main sections. Project cards form two columns at sm and one below it. Each screenshot fills the top of its card. Cards show short summaries with native expandable details. Technology marks replace repeated text tags, retaining accessible names and tooltip labels.
+One 48rem outer column, with 1.25rem mobile and 2rem desktop gutters. Navigation, introduction, sections, and footer share the same alignment. Section padding of 36px on mobile and 44px on desktop separates the main sections. Project cards form two columns at sm and one below it. Artwork fills the top of each card, followed by a title, a short summary, and a footer. The footer pairs a project highlight with icon links for GitHub and the live site. The links have accessible names and tooltips.
 
 ## Typography and color
 

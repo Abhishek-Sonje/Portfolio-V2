@@ -1,70 +1,75 @@
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { PROJECTS, PROFILE } from "@/lib/data";
 import Section from "@/components/layout/Section";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Project } from "@/types";
-import { TechnologyList } from "@/components/stack/technology-list";
 import { ProjectMedia } from "@/components/projects/project-media";
+
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    {
+      href: project.github,
+      label: `Source code for ${project.title}`,
+      icon: FaGithub,
+    },
+    {
+      href: project.live,
+      label: `Live site for ${project.title}`,
+      icon: Globe,
+    },
+  ];
+
+  return (
+    <div className="flex items-center gap-1">
+      {links.map(
+        ({ href, label, icon: Icon }) =>
+          href && (
+            <Tooltip key={label}>
+              <TooltipTrigger asChild>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={buttonVariants({
+                    variant: "ghost",
+                    size: "icon",
+                    className:
+                      "group focus-visible:bg-accent focus-visible:text-foreground",
+                  })}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:pointer-fine:group-hover:-translate-y-px motion-safe:group-active:scale-95"
+                  />
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>{label}</TooltipContent>
+            </Tooltip>
+          ),
+      )}
+    </div>
+  );
+}
 
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
       <ProjectMedia project={project} />
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="font-semibold tracking-tight">{project.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        <p className="mt-1 text-sm leading-5 text-muted-foreground">
           {project.summary}
         </p>
-        <details className="group/details mt-1">
-          <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-sm py-2 text-sm text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
-            Details
-            <ChevronDown
-              aria-hidden="true"
-              className="size-3 group-open/details:rotate-180 motion-safe:transition-transform"
-            />
-          </summary>
-          <p className="pb-3 text-sm leading-6 text-muted-foreground">
-            {project.description}
-          </p>
-        </details>
-        <div className="mt-2">
-          <TechnologyList
-            items={project.stack}
-            label={`${project.title} technologies`}
-            compact
-          />
-        </div>
-        <div className="mt-auto pt-4">
-          <p className="mb-2 text-xs leading-5 text-link">
-            {project.highlight}
-          </p>
-          <div className="flex gap-2">
-            <Button asChild variant="outline" size="sm">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Source code for ${project.title}`}
-              >
-                <FaGithub />
-                Source
-              </a>
-            </Button>
-            {project.live && (
-              <Button asChild variant="ghost" size="sm">
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Live site for ${project.title}`}
-                >
-                  Live site
-                  <ArrowUpRight />
-                </a>
-              </Button>
-            )}
-          </div>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-2">
+          <p className="text-xs leading-5 text-link">{project.highlight}</p>
+          <ProjectLinks project={project} />
         </div>
       </div>
     </article>
