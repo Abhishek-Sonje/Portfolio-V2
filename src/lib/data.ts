@@ -152,6 +152,20 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
+    title: "Peek",
+    summary: "An offline teleprompter that follows your voice.",
+    subtitle: "Voice-Tracking Teleprompter for Windows",
+    description:
+      "Keep your script just below your webcam. Peek uses the Parakeet speech model on your PC to follow your words and hold your place when you pause. Once setup is complete, it works offline.",
+    stack: ["Electron", "TypeScript", "Python"],
+    github: "https://github.com/Abhishek-Sonje/peek",
+    live: "https://peek-teleprompter.vercel.app/",
+    highlight: "Windows beta",
+    image: "/projects/peek.png",
+    category: "Desktop app",
+    video: "https://youtu.be/aDCmT1u1_GU",
+  },
+  {
     title: "Archie CLI",
     summary: "A CLI that updates architecture docs as a codebase changes.",
     subtitle: "AI-Powered Architecture Docs",
@@ -163,26 +177,6 @@ export const PROJECTS: Project[] = [
     highlight: "250+ npm downloads",
     image: "/projects/archieImg.webp",
     category: "Developer Tool",
-  },
-  {
-    title: "ObserveKit",
-    summary: "Self-hosted observability for backend services.",
-    subtitle: "Backend Observability Platform",
-    description:
-      "Built with Fastify. ClickHouse handles events, Redis serves the hot path, and Drizzle manages access to PostgreSQL. Runs with Docker Compose.",
-    stack: [
-      "Fastify",
-      "ClickHouse",
-      "Redis",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Docker",
-    ],
-    github: "https://github.com/Abhishek-Sonje/observe-kit",
-    highlight: "Runs with Docker Compose",
-    live: null,
-    image: "/projects/observeKitImg.webp",
-    category: "Infrastructure",
   },
   {
     title: "Octo",

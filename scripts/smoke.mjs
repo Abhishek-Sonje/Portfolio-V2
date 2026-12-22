@@ -20,6 +20,15 @@ for (const id of [
   assert.ok(document.getElementById(id), `Missing section: ${id}`);
 }
 assert.equal(document.querySelectorAll("#projects article").length, 4);
+const peekCard = document.querySelector("#projects article");
+assert.equal(peekCard?.querySelector("h3")?.textContent, "Peek");
+assert.ok(peekCard?.querySelector('button[aria-label="Play demo for Peek"]'));
+assert.ok(peekCard?.querySelector('img[src*="peek.png"]'));
+assert.ok(
+  !Array.from(document.querySelectorAll("#projects h3")).some(
+    (heading) => heading.textContent === "ObserveKit",
+  ),
+);
 assert.ok(
   document
     .getElementById("experience")
@@ -89,6 +98,7 @@ for (const anchor of document.querySelectorAll('a[target="_blank"]')) {
 }
 
 const resources = new Set([
+  "/projects/peek.png",
   ...Array.from(document.querySelectorAll("img[src]"), (image) =>
     image.getAttribute("src"),
   ),
