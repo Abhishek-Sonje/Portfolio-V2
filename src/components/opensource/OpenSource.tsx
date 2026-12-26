@@ -1,5 +1,5 @@
 ﻿import Image from "next/image";
-import { ArrowUpRight, GitPullRequest } from "lucide-react";
+import { ArrowUpRight, CodeXml, GitPullRequest } from "lucide-react";
 import { OPEN_SOURCE } from "@/lib/data";
 import Section from "@/components/layout/Section";
 import { MergedCount } from "@/components/opensource/merged-count";
@@ -8,12 +8,20 @@ export default function OpenSource() {
   return (
     <Section id="open-source" title="Open source">
       {OPEN_SOURCE.map((item) => (
-        <article key={item.repo} className="flex items-start gap-4">
-          {item.logo && (
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-card p-2">
+        <article
+          key={item.repo}
+          className="flex items-start gap-4 not-last:mb-6"
+        >
+          <span
+            aria-hidden="true"
+            className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-card p-2"
+          >
+            {item.logo ? (
               <Image src={item.logo} alt="" width={36} height={36} />
-            </span>
-          )}
+            ) : (
+              <CodeXml className="size-6 text-muted-foreground" />
+            )}
+          </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-semibold">

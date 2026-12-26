@@ -356,4 +356,15 @@ export const OPEN_SOURCE: OpenSourceContribution[] = [
     stack: ["JavaScript", "HTML5 Canvas", "Web Audio API"],
     logo: "/logos/sugarLabs.svg",
   },
+  {
+    org: "dreamshiftdev",
+    project: "Dreamshift",
+    repo: "dreamshiftdev/dreamshift",
+    repoUrl: "https://github.com/dreamshiftdev/dreamshift",
+    role: "I fixed a cancellation bug so unread prompts stay queued when an agent stops during setup, and added a regression test.",
+    mergedPRs: "Merged PR #8074",
+    prUrl:
+      "https://github.com/dreamshiftdev/dreamshift/pull/8074#issuecomment-8091020867",
+    stack: ["TypeScript", "Node.js"],
+  },
 ];
