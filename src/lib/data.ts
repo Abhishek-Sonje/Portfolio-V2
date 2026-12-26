@@ -366,5 +366,6 @@ export const OPEN_SOURCE: OpenSourceContribution[] = [
     prUrl:
       "https://github.com/dreamshiftdev/dreamshift/pull/8074#issuecomment-8091020867",
     stack: ["TypeScript", "Node.js"],
+    logo: "/logos/dreamshift.webp",
   },
 ];
