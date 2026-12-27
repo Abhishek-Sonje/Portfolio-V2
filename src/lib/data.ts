@@ -133,7 +133,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Framer Motion",
     ],
     active: false,
-    logo: "/logos/DodoxLogo.webp",
+    logo: "/logos/dodox.svg",
   },
   {
     company: "ACURON Technologies",

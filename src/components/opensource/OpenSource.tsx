@@ -14,10 +14,16 @@ export default function OpenSource() {
         >
           <span
             aria-hidden="true"
-            className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-card p-2"
+            className="flex size-12 shrink-0 items-center justify-center"
           >
             {item.logo ? (
-              <Image src={item.logo} alt="" width={36} height={36} />
+              <Image
+                src={item.logo}
+                alt=""
+                width={48}
+                height={36}
+                className="h-auto max-h-9 w-auto rounded-md"
+              />
             ) : (
               <CodeXml className="size-6 text-muted-foreground" />
             )}

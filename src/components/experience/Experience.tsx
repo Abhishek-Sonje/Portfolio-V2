@@ -17,22 +17,22 @@ export default function Experience() {
           <AccordionItem key={item.company} value={item.company}>
             <AccordionTrigger className="my-1 px-2 py-3">
               <span className="flex min-w-0 flex-1 items-center gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-card">
-                  {item.logo ? (
-                    <Image
-                      src={item.logo}
-                      alt=""
-                      width={36}
-                      height={36}
-                      className="rounded-md object-contain"
-                    />
-                  ) : (
+                {item.logo ? (
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="mx-1 shrink-0 dark:invert"
+                  />
+                ) : (
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card">
                     <Building2
                       aria-hidden="true"
                       className="size-5 text-muted-foreground"
                     />
-                  )}
-                </span>
+                  </span>
+                )}
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:justify-between sm:gap-4">
                   <span>
                     <span className="block text-sm font-semibold">
