@@ -49,13 +49,13 @@ export default function ArticlePage({
         >
           <ArrowLeft aria-hidden="true" className="size-4" /> Back to blog
         </Link>
-        <h1 className="mt-6 text-[2rem] leading-[1.13] font-semibold tracking-[-0.04em] sm:text-[2.6rem]">
+        <h1 className="mt-6 text-[clamp(1.75rem,8.4vw,2rem)] leading-[1.13] font-semibold tracking-[-0.04em] sm:text-[2.6rem]">
           {article.title}
         </h1>
         <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-pretty text-muted-foreground">
           {article.subtitle}
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-b pb-7 text-sm text-muted-foreground">
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-b pb-7 text-sm max-[370px]:gap-x-2 max-[370px]:text-xs text-muted-foreground">
           <span className="font-medium text-foreground">{SITE_NAME}</span>
           <time dateTime={article.date}>{date}</time>
           <span>{article.minutes} min read</span>

@@ -104,7 +104,7 @@ export const VOICE_AI: InternalArticle = {
   title: "Why Cancelling a Voice AI Response Is Harder Than It Looks",
   summary: "A late write in Bolna and a queue with no reader in LiveKit.",
   subtitle:
-    "How an interrupted reply borrowed the next reply’s ID, and why a speech recognizer kept audio after it stopped listening.",
+    "What a late write in Bolna and 301 queued frames in LiveKit taught me about cancelling asynchronous work.",
   href: "/blog/cancelling-a-voice-ai-response",
   image: "/blog/voice-ai.webp",
   socialImage: "/blog/voice-ai-social.png",

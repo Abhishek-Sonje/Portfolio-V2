@@ -1,5 +1,6 @@
 // Only the tokens used in this example need highlighting.
 const example = `import asyncio as aio
+from asyncio import create_task
 
 async def main():
     q = aio.Queue()
@@ -10,7 +11,7 @@ async def main():
         ready.set()
         await aio.Event().wait()
 
-    task = aio.create_task(send())
+    task = create_task(send())
     await ready.wait()
     task.cancel()
     try:
@@ -18,13 +19,14 @@ async def main():
     except aio.CancelledError:
         pass
 
-    assert q.get_nowait() == b"Tuesday"
+    item = q.get_nowait()
+    assert item == b"Tuesday"
 
 aio.run(main())`;
 
 export default function ProducerExample() {
   const tokens = example.split(
-    /(b"Tuesday"|\b(?:import|as|async|def|await|try|except|pass|assert)\b)/g,
+    /(b"Tuesday"|\b(?:from|import|as|async|def|await|try|except|pass|assert)\b)/g,
   );
   return (
     <figure className="my-7 overflow-hidden rounded-lg bg-[#171c1b] text-[#edf3ef]">
@@ -32,7 +34,7 @@ export default function ProducerExample() {
         Python · illustrative example
       </figcaption>
       <pre
-        className="overflow-x-auto p-4 text-[0.82rem] leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-300 sm:p-5 sm:text-sm"
+        className="overflow-x-auto p-4 text-[0.82rem] max-[370px]:px-2 max-[370px]:text-xs leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-300 sm:p-5 sm:text-sm"
         tabIndex={0}
         aria-label="Cancelling a producer with one item queued"
       >

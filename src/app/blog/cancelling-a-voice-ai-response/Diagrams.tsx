@@ -75,7 +75,7 @@ export function BolnaRace() {
         {steps.map(([icon, title, detail], i) => (
           <li
             key={title}
-            className="relative flex items-start gap-3 pb-5 last:pb-0 before:absolute before:top-8 before:bottom-0 before:left-4 before:border-l last:before:hidden"
+            className="relative flex items-start gap-3 pb-5 last:pb-0 before:absolute before:top-8 before:bottom-0 before:left-4 before:border-l before:border-border last:before:hidden"
           >
             <span
               aria-hidden="true"
@@ -109,10 +109,10 @@ export function BolnaRace() {
         )}
         {fixed
           ? "The audio and its checkpoint both belong to B."
-          : "Wrong reply. The checkpoint belongs to B, but the audio came from A."}
+          : "Wrong reply. The checkpoint is logged under B, but the audio came from A."}
       </p>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        Illustration of the forced connection delay. After fix shows the
+        Illustrated sequence with a delayed connection. The second view uses the
         proposed patch.
       </p>
     </figure>
@@ -164,7 +164,7 @@ export function LiveKitQueue() {
       <label className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-medium">Scenario</span>
         <select
-          className="min-w-0 flex-1 rounded-md border bg-background px-2 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="min-w-0 flex-1 max-sm:basis-full rounded-md border bg-background px-2 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           value={index}
           onChange={(e) => setIndex(Number(e.target.value))}
         >

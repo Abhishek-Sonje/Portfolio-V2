@@ -29,9 +29,10 @@ export default function VoiceCancellation() {
         slots. What would you check in a test to make sure it did?
       </p>
       <p>
-        In one of my tests, I could see the command to clear playback. The next
-        audio packet even carried the right sequence number in its accompanying
-        checkpoint. When I decoded the audio, it belonged to the previous reply.
+        In a local test with simulated audio, I saw the command to clear
+        playback. Bolna’s records for the next audio checkpoint showed the new
+        reply’s sequence number. When I decoded the packet, the bytes belonged
+        to the previous reply.
       </p>
 
       <h2>What’s still running?</h2>
@@ -52,8 +53,8 @@ export default function VoiceCancellation() {
         <a href="https://docs.python.org/3/library/asyncio-task.html#task-cancellation">
           <code>Task.cancel()</code>
         </a>{" "}
-        requests cancellation. A suspended coroutine can receive{" "}
-        <code>CancelledError</code> at an <code>await</code> and run its
+        requests cancellation. It’s cooperative. A suspended coroutine can
+        receive <code>CancelledError</code> at an <code>await</code> and run its
         cleanup. You can await the task to find out when it finishes. That tells
         you very little about a separate task it scheduled or data it already
         handed off.
@@ -73,7 +74,7 @@ export default function VoiceCancellation() {
       <h2 id="bolna">Bolna and the first packet after a clear</h2>
       <p>
         The surprising part of the Bolna case is that the old audio didn’t even
-        exist when playback was cleared.
+        exist when Bolna sent the clear command.
       </p>
       <p>
         Bolna’s Cartesia integration uses a context ID to group text that
@@ -114,9 +115,10 @@ export default function VoiceCancellation() {
         >
           receiver’s ignore list
         </a>{" "}
-        was no help. The simulated service faithfully returned audio labelled B.
-        The streaming loop paired it with the new reply’s metadata. Checking the
-        sequence again at the output would have accepted it.
+        was no help. My fake service generated audio for the old text and
+        returned it labelled B. The streaming loop paired it with the new
+        reply’s metadata. Checking the sequence at the output couldn’t catch
+        that.
       </p>
       <p>
         In <a href="https://github.com/bolna-ai/bolna/pull/1451">Bolna #1451</a>
@@ -136,7 +138,8 @@ export default function VoiceCancellation() {
         uses the captured ID for both the text and the empty message that ends a
         stream. It checks again before that final message because an
         interruption can also happen during the text send. A write already on
-        the wire can’t be recalled.
+        the wire can’t be recalled. In the original code, a sender blocked
+        mid-write could resume and send the closing message under B’s ID.
       </p>
       <p>
         Why keep an ignore list when you could just compare with the latest ID?
@@ -154,7 +157,8 @@ export default function VoiceCancellation() {
         chunks with the same forced interruption, the wrong reply came first in{" "}
         <strong>40 of 40 runs</strong> before the change and
         <strong> 0 of 40</strong> afterward. All 60 control runs passed on both
-        versions.
+        versions. They covered a connected socket, an interruption before the
+        sender ran, and a delayed connection with no interruption.
       </p>
       <p>
         A separate test exercised TaskManager cleanup and checked the first{" "}
@@ -166,9 +170,9 @@ export default function VoiceCancellation() {
 
       <h2 id="livekit">LiveKit and the queue with no reader</h2>
       <p>
-        In LiveKit Agents I was looking at the other direction. These frames
-        came from the caller’s microphone. The problem was how long the
-        recognizer kept them in memory.
+        In LiveKit Agents I followed the input path. Here the frames represent
+        the caller’s speech. I used a simulated microphone to see how long the
+        recognizer would hold on to them.
       </p>
       <p>
         An active session{" "}
@@ -192,6 +196,12 @@ export default function VoiceCancellation() {
         through the session. The queue grew to 101, then 201, then
         <strong> 301 frames</strong>. With the proposed change it held
         <strong> zero</strong> at every checkpoint.
+      </p>
+      <p>
+        I also tried cancelling the pump directly while leaving the pipeline
+        attached. I got the same counts when I cancelled it and when the node
+        raised <code>ValueError</code>. In all three cases the pump was done.
+        Who closes the input when the reader exits?
       </p>
       <LiveKitQueue />
       <p>
@@ -223,12 +233,13 @@ export default function VoiceCancellation() {
         still needs the buffered frames.
       </p>
       <p>
-        I checked weak references to the first 300 frames while the session was
-        still active. After garbage collection, all 300 were still alive on the
-        original code. With the patch, none were. I left the newest frame out
-        because the forwarding loop can hold onto it while waiting for more
-        input. This experiment measured retention. It says nothing about audible
-        playback.
+        To isolate the queue, I disabled voice activity and interruption
+        detection in this probe. I checked weak references to the first 300
+        frames while the session was still active. After garbage collection, all
+        300 were still alive on the original code. With the patch, none were. I
+        left the newest frame out because the forwarding loop can hold onto it
+        while waiting for more input. This experiment measured retention. It
+        says nothing about audible playback.
       </p>
 
       <h2>How I’d test cancellation elsewhere</h2>
@@ -252,8 +263,8 @@ export default function VoiceCancellation() {
         dropped every frame.
       </p>
       <p>
-        The question I’d put in a code review is simple. Once this task
-        finishes, who can still write, and who will read what’s left?
+        I’d ask one more question in review. Once this task finishes, who can
+        still write, and who will read what’s left?
       </p>
       <aside className="mt-12 border-t pt-6 text-sm leading-6 text-muted-foreground">
         Both pull requests were open as of 28 December 2026. The comparisons
