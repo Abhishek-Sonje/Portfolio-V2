@@ -1,5 +1,6 @@
 import {
   Article,
+  InternalArticle,
   ExperienceItem,
   OpenSourceContribution,
   Project,
@@ -98,17 +99,30 @@ export const FOOTER_QUOTE = {
   author: "Alex Hormozi",
 };
 
-export const ARTICLES: Article[] = [
-  {
-    kind: "external",
-    title: "How Benchmarking Works",
-    summary: "How AI agent benchmarks are built and graded.",
-    href: "https://medium.com/@code.abhishek03/how-benchmarking-works-47a39c9d325e",
-    image: "/blog/BenchmarkingBannar.webp",
-    imageAlt: "Benchmarking banner with a carved stone backdrop",
-    publication: "Medium",
-  },
-];
+export const VOICE_AI: InternalArticle = {
+  kind: "internal",
+  title: "Why Cancelling a Voice AI Response Is Harder Than It Looks",
+  summary: "A late write in Bolna and a queue with no reader in LiveKit.",
+  subtitle:
+    "How an interrupted reply borrowed the next reply’s ID, and why a speech recognizer kept audio after it stopped listening.",
+  href: "/blog/cancelling-a-voice-ai-response",
+  image: "/blog/voice-ai.webp",
+  imageAlt: "",
+  date: "2026-12-28",
+  minutes: 7,
+};
+
+export const BENCHMARKING = {
+  kind: "external",
+  title: "How Benchmarking Works",
+  summary: "How AI agent benchmarks are built and graded.",
+  href: "https://medium.com/@code.abhishek03/how-benchmarking-works-47a39c9d325e",
+  image: "/blog/BenchmarkingBannar.webp",
+  imageAlt: "Benchmarking banner with a carved stone backdrop",
+  publication: "Medium",
+} satisfies Article;
+
+export const ARTICLES: Article[] = [VOICE_AI, BENCHMARKING];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
