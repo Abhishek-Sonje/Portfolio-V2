@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+import type { InternalArticle } from "@/types";
 import {
+  ARTICLES,
   BIO,
   EXPERIENCE,
   HERO,
@@ -98,6 +101,49 @@ function markdownLink(label: string, href: string) {
   return `[${label}](${href})`;
 }
 
+function writingLinks() {
+  return ARTICLES.map(
+    ({ title, href, summary }) =>
+      `- ${markdownLink(title, absoluteUrl(href))} — ${summary}`,
+  ).join("\n");
+}
+
+export function articleMetadata({
+  title,
+  subtitle: description,
+  href,
+  date,
+  socialImage,
+}: InternalArticle): Metadata {
+  const images = [
+    { url: absoluteUrl(socialImage), width: 1200, height: 630, alt: title },
+  ];
+  return {
+    title,
+    description,
+    alternates: { canonical: href },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      locale: "en_US",
+      authors: [SITE_NAME],
+      title,
+      description,
+      url: href,
+      publishedTime: date,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@Abhi_SDev",
+      creator: "@Abhi_SDev",
+      title,
+      description,
+      images,
+    },
+  };
+}
+
 export function getLlmsText() {
   return `# ${SITE_NAME}
 
@@ -111,6 +157,10 @@ This is the official portfolio of ${HERO.name}. The canonical website is ${SITE_
 - ${markdownLink("Portfolio website", SITE_URL)}: Human-readable portfolio with the same source data.
 - ${markdownLink("Résumé", absoluteUrl("/Abhishek_Sonje_Resume.pdf"))}: Current résumé in PDF format.
 - ${markdownLink("Source code", PROFILE.source)}: Source repository for this portfolio.
+
+## Writing
+
+${writingLinks()}
 
 ## Selected projects
 
@@ -143,6 +193,10 @@ ${EXPERIENCE.map(
 
 ${item.points.map((point) => `- ${point}`).join("\n")}`,
 ).join("\n\n")}
+
+## Writing
+
+${writingLinks()}
 
 ## Selected projects
 

@@ -107,6 +107,7 @@ export const VOICE_AI: InternalArticle = {
     "How an interrupted reply borrowed the next reply’s ID, and why a speech recognizer kept audio after it stopped listening.",
   href: "/blog/cancelling-a-voice-ai-response",
   image: "/blog/voice-ai.webp",
+  socialImage: "/blog/voice-ai-social.png",
   imageAlt: "",
   date: "2026-12-28",
   minutes: 7,

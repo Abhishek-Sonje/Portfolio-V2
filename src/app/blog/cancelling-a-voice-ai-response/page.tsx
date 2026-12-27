@@ -1,8 +1,11 @@
+import { articleMetadata } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { BolnaRace, LiveKitQueue } from "./Diagrams";
 import ProducerExample from "./ProducerExample";
 import ArticlePage from "@/components/articles/ArticlePage";
 import { BENCHMARKING, VOICE_AI } from "@/lib/data";
+
+export const metadata = articleMetadata(VOICE_AI);
 
 const bolna =
   "https://github.com/bolna-ai/bolna/blob/7378438b6d82353883565b56942066b409d6ee42";

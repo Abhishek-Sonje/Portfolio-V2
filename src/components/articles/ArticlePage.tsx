@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ContentColumn from "@/components/layout/ContentColumn";
-import { SITE_NAME } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, SITE_NAME, SITE_URL, SEO_IDS } from "@/lib/seo";
 import type { InternalArticle } from "@/types";
 import styles from "./ArticlePage.module.css";
 
@@ -24,6 +25,23 @@ export default function ArticlePage({
       as="article"
       className="max-w-[46rem] pt-7 pb-14 sm:pt-10 sm:pb-20"
     >
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: article.title,
+          description: article.subtitle,
+          datePublished: article.date,
+          mainEntityOfPage: absoluteUrl(article.href),
+          image: absoluteUrl(article.socialImage),
+          author: {
+            "@type": "Person",
+            "@id": SEO_IDS.person,
+            name: SITE_NAME,
+            url: SITE_URL,
+          },
+        }}
+      />
       <header id="intro" className="scroll-mt-28">
         <Link
           href="/#articles"

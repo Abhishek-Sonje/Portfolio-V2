@@ -42,6 +42,7 @@ export type Article =
 export type InternalArticle = ArticleSummary & {
   kind: "internal";
   subtitle: string;
+  socialImage: string;
   date: string;
   minutes: number;
 };
