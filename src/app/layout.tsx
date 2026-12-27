@@ -117,7 +117,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={geist.variable}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={geist.variable}
+    >
       <head>
         {SOCIAL_LINKS.map((social) => (
           <link key={social.href} rel="me" href={social.href} />

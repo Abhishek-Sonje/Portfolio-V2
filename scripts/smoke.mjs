@@ -124,6 +124,8 @@ await Promise.all(
   }),
 );
 
+// Next.js temporarily disables smooth scrolling on route changes when this is set.
+assert.equal(document.documentElement.dataset.scrollBehavior, "smooth");
 const articlePath = "/blog/cancelling-a-voice-ai-response";
 const articleUrl = `https://www.abhisheksonje.online${articlePath}`;
 const blog = document.getElementById("articles");
