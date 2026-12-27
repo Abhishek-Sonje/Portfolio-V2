@@ -86,10 +86,10 @@ export const SOCIAL_LINKS = [
 ] as const satisfies readonly SocialLink[];
 
 export const NAVIGATION = [
-  { href: "#intro", label: "Home" },
-  { href: "#experience", label: "Work" },
-  { href: "#projects", label: "Projects" },
-  { href: "#articles", label: "Blog" },
+  { href: "/#intro", label: "Home" },
+  { href: "/#experience", label: "Work" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#articles", label: "Blog" },
   { href: RESUME_URL, label: "Resume" },
 ] as const;
 
@@ -100,6 +100,7 @@ export const FOOTER_QUOTE = {
 
 export const ARTICLES: Article[] = [
   {
+    kind: "external",
     title: "How Benchmarking Works",
     summary: "How AI agent benchmarks are built and graded.",
     href: "https://medium.com/@code.abhishek03/how-benchmarking-works-47a39c9d325e",

@@ -1,0 +1,49 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import ContentColumn from "@/components/layout/ContentColumn";
+import { SITE_NAME } from "@/lib/seo";
+import type { InternalArticle } from "@/types";
+import styles from "./ArticlePage.module.css";
+
+export default function ArticlePage({
+  article,
+  children,
+}: {
+  article: InternalArticle;
+  children: ReactNode;
+}) {
+  const date = new Date(article.date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <ContentColumn
+      as="article"
+      className="max-w-[46rem] pt-7 pb-14 sm:pt-10 sm:pb-20"
+    >
+      <header id="intro" className="scroll-mt-28">
+        <Link
+          href="/#articles"
+          className="inline-flex items-center gap-2 py-2 text-sm font-medium text-link hover:underline"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" /> Back to blog
+        </Link>
+        <h1 className="mt-6 text-[2rem] leading-[1.13] font-semibold tracking-[-0.04em] sm:text-[2.6rem]">
+          {article.title}
+        </h1>
+        <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-pretty text-muted-foreground">
+          {article.subtitle}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-b pb-7 text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">{SITE_NAME}</span>
+          <time dateTime={article.date}>{date}</time>
+          <span>{article.minutes} min read</span>
+        </div>
+      </header>
+      <div className={styles.body}>{children}</div>
+    </ContentColumn>
+  );
+}

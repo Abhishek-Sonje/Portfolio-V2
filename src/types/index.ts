@@ -27,13 +27,23 @@ export type ExperienceItem = {
 
 export type ProjectVideo = string;
 
-export type Article = {
+type ArticleSummary = {
   title: string;
   summary: string;
   href: string;
   image: string;
   imageAlt: string;
-  publication: string;
+};
+
+export type Article =
+  | InternalArticle
+  | (ArticleSummary & { kind: "external"; publication: string });
+
+export type InternalArticle = ArticleSummary & {
+  kind: "internal";
+  subtitle: string;
+  date: string;
+  minutes: number;
 };
 
 export type Project = {

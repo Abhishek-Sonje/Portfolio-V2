@@ -1,18 +1,25 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Section from "@/components/layout/Section";
 import { ARTICLES } from "@/lib/data";
 import type { Article } from "@/types";
 
 function ArticleCard({ article }: { article: Article }) {
+  const external = article.kind === "external";
+  const Arrow = external ? ArrowUpRight : ArrowRight;
   return (
     <article className="min-w-0">
-      <a
+      <Link
         href={article.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Read ${article.title} on ${article.publication} (opens in a new tab)`}
-        className="group/article block overflow-hidden rounded-xl border bg-card"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        aria-label={
+          external
+            ? `Read ${article.title} on ${article.publication} (opens in a new tab)`
+            : `Read ${article.title}`
+        }
+        className="group/article flex h-full flex-col overflow-hidden rounded-xl border bg-card"
       >
         <Image
           src={article.image}
@@ -22,20 +29,20 @@ function ArticleCard({ article }: { article: Article }) {
           sizes="(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw"
           className="aspect-video w-full object-contain"
         />
-        <div className="p-4">
+        <div className="flex flex-1 flex-col p-4">
           <h3 className="font-semibold tracking-tight">{article.title}</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {article.summary}
           </p>
-          <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-link">
-            Read on {article.publication}
-            <ArrowUpRight
+          <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-medium text-link">
+            {external ? `Read on ${article.publication}` : "Read article"}
+            <Arrow
               aria-hidden="true"
-              className="size-3.5 transition-transform group-hover/article:-translate-y-0.5 group-hover/article:translate-x-0.5 group-focus-visible/article:-translate-y-0.5 group-focus-visible/article:translate-x-0.5 motion-reduce:transition-none"
+              className="size-3.5 transition-transform group-hover/article:translate-x-0.5 group-focus-visible/article:translate-x-0.5 motion-reduce:transition-none"
             />
           </span>
         </div>
-      </a>
+      </Link>
     </article>
   );
 }
