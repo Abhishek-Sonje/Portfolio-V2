@@ -124,7 +124,43 @@ await Promise.all(
   }),
 );
 
+const articlePath = "/blog/cancelling-a-voice-ai-response";
+const articleUrl = `https://www.abhisheksonje.online${articlePath}`;
+const blog = document.getElementById("articles");
+assert.ok(blog.querySelector(`a[href="${articlePath}"]:not([target])`));
+assert.ok(
+  blog.querySelector(
+    'a[href="https://medium.com/@code.abhishek03/how-benchmarking-works-47a39c9d325e"][target="_blank"]',
+  ),
+);
+const articleResponse = await fetch(new URL(articlePath, base));
+assert.equal(articleResponse.status, 200);
+const article = new JSDOM(await articleResponse.text()).window.document;
+assert.equal(
+  article.querySelector("h1")?.textContent,
+  "Why Cancelling a Voice AI Response Is Harder Than It Looks",
+);
+assert.equal(article.querySelector('link[rel="canonical"]')?.href, articleUrl);
+assert.equal(
+  article.querySelector('meta[property="og:url"]')?.content,
+  articleUrl,
+);
+assert.equal(
+  article.querySelector('meta[property="og:type"]')?.content,
+  "article",
+);
+assert.equal(article.querySelectorAll("main figure fieldset").length, 2);
+assert.ok(article.querySelector('main a[href="/#articles"]'));
+const preview = new URL(
+  article.querySelector('meta[property="og:image"]').content,
+);
+assert.equal(preview.pathname, "/blog/voice-ai-social.png");
+assert.equal((await fetch(new URL(preview.pathname, base))).status, 200);
+
 const discoveryRoutes = [
+  ["/sitemap.xml", articleUrl],
+  ["/llms.txt", articleUrl],
+  ["/portfolio.md", articleUrl],
   ["/robots.txt", "Sitemap: https://www.abhisheksonje.online/sitemap.xml"],
   ["/sitemap.xml", "https://www.abhisheksonje.online/portfolio.md"],
   ["/llms.txt", "Complete portfolio profile"],
@@ -141,5 +177,5 @@ for (const [route, expected] of discoveryRoutes) {
 
 assert.equal((await fetch(new URL("/missing-smoke-route", base))).status, 404);
 console.log(
-  `Production smoke passed: portfolio UI, structured data, discovery routes, ${resources.size} assets, and 404 response.`,
+  `Production smoke passed: portfolio UI, article, structured data, discovery routes, ${resources.size} assets, and 404 response.`,
 );
