@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { BolnaRace, LiveKitQueue } from "./Diagrams";
 import ProducerExample from "./ProducerExample";
 import ArticlePage from "@/components/articles/ArticlePage";
 import { BENCHMARKING, VOICE_AI } from "@/lib/data";
@@ -102,6 +103,7 @@ export default function VoiceCancellation() {
         <code>self.context_id</code>. By then that field contained B. It sent
         A’s words with B’s ID.
       </p>
+      <BolnaRace />
       <p>
         That explains why the{" "}
         <a
@@ -188,6 +190,7 @@ export default function VoiceCancellation() {
         <strong> 301 frames</strong>. With the proposed change it held
         <strong> zero</strong> at every checkpoint.
       </p>
+      <LiveKitQueue />
       <p>
         In{" "}
         <a href="https://github.com/livekit/agents/pull/9569">
