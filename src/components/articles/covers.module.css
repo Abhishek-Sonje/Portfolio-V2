@@ -1,0 +1,41 @@
+.motion {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 140ms;
+  background: linear-gradient(transparent, #f8f7f1 18%);
+  padding-top: 5%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .motion {
+    opacity: 1;
+    transition: opacity 220ms 95ms;
+  }
+  a:hover .trace {
+    stroke-dasharray: 1;
+    animation: write 1450ms linear 110ms backwards;
+  }
+  a:hover .cut {
+    animation: stamp 170ms ease-out 860ms backwards;
+    transform-origin: 196px 29px;
+  }
+  a:hover .finish {
+    animation: stamp 200ms ease-out backwards;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes write {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+}

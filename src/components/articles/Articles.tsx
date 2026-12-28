@@ -1,3 +1,4 @@
+import { CoverMotion } from "./cover-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalArrow } from "@/components/ui/action-icons";
@@ -22,14 +23,17 @@ function ArticleCard({ article }: { article: Article }) {
         }
         className="group/article flex h-full flex-col overflow-hidden rounded-xl border bg-card"
       >
-        <Image
-          src={article.image}
-          alt={article.imageAlt}
-          width={1280}
-          height={720}
-          sizes="(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw"
-          className="aspect-video w-full object-contain"
-        />
+        <div className="relative">
+          <Image
+            src={article.image}
+            alt={article.imageAlt}
+            width={1280}
+            height={720}
+            sizes="(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw"
+            className="aspect-video w-full object-contain"
+          />
+          <CoverMotion href={article.href} />
+        </div>
         <div className="flex flex-1 flex-col p-4">
           <h3 className="font-semibold tracking-tight">{article.title}</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
