@@ -1,26 +1,32 @@
-import { Envelope, ExternalArrow } from "@/components/ui/action-icons";
 import { PROFILE } from "@/lib/data";
-import { Button } from "@/components/ui/button";
-import { CopyEmail } from "@/components/footer/copy-email";
-import Section from "@/components/layout/Section";
+import { CopyEmail } from "./copy-email";
+import { Monogram } from "./monogram";
 
 export function Contact() {
   return (
-    <Section
+    <section
       id="contact"
-      title={PROFILE.contactHeading}
-      description={PROFILE.contactDescription}
+      aria-labelledby="contact-heading"
+      className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-10 pb-5"
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <Button asChild>
-          <a href={`mailto:${PROFILE.email}`}>
-            <Envelope />
-            Email me
-            <ExternalArrow />
+      <div>
+        <h2
+          id="contact-heading"
+          className="text-xl font-semibold tracking-tight"
+        >
+          {PROFILE.contactHeading}
+        </h2>
+        <div className="mt-2 flex flex-wrap items-center gap-1 text-sm">
+          <a
+            href={"mailto:" + PROFILE.email}
+            className="text-link hover:underline"
+          >
+            {PROFILE.email}
           </a>
-        </Button>
-        <CopyEmail email={PROFILE.email} />
+          <CopyEmail email={PROFILE.email} />
+        </div>
       </div>
-    </Section>
+      <Monogram />
+    </section>
   );
 }

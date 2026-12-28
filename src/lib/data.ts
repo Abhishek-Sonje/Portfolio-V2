@@ -24,9 +24,7 @@ export const PROFILE = {
   email: "work.abhishek036@gmail.com",
   github: "https://github.com/Abhishek-Sonje",
   source: "https://github.com/Abhishek-Sonje/Portfolio-V2",
-  contactHeading: "Contact",
-  contactDescription:
-    "I’m happy to talk about open roles, collaborations, or what you’re building.",
+  contactHeading: "Let’s build something interesting.",
 };
 
 type SocialLink = {
@@ -93,11 +91,6 @@ export const NAVIGATION = [
   { href: "/#articles", label: "Blog" },
   { href: RESUME_URL, label: "Resume" },
 ] as const;
-
-export const FOOTER_QUOTE = {
-  text: "Do so much work it would be unreasonable for you not to succeed.",
-  author: "Alex Hormozi",
-};
 
 export const VOICE_AI: InternalArticle = {
   kind: "internal",

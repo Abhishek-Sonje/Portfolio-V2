@@ -26,13 +26,26 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <div>
-      <Button variant="ghost" onClick={copy}>
+    <div className="relative">
+      <Button
+        size="icon"
+        variant="ghost"
+        onClick={copy}
+        title={status === "copied" ? "Email copied" : "Copy email"}
+      >
         <Sheets copied={status === "copied"} />
-        <span aria-live="polite">
+        <span
+          className={
+            status === "copied"
+              ? "pointer-events-none absolute right-0 bottom-full rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background"
+              : "sr-only"
+          }
+          aria-live="polite"
+        >
           {status === "copied" ? "Email copied" : "Copy email"}
         </span>
       </Button>
+
       {status === "error" && (
         <p
           role="status"

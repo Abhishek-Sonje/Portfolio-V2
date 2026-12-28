@@ -57,15 +57,10 @@ assert.ok(document.querySelector('button[aria-label="Interface sounds"]'));
 assert.ok(
   document.querySelector('button[aria-label="Toggle light and dark theme"]'),
 );
-const quote = document.querySelector("footer figure");
-assert.equal(
-  quote?.querySelector("blockquote")?.textContent.trim(),
-  "“Do so much work it would be unreasonable for you not to succeed.”",
-);
-assert.equal(
-  quote?.querySelector("figcaption")?.textContent.trim(),
-  "Alex Hormozi",
-);
+const contact = document.querySelector("#contact");
+assert.ok(contact.querySelector('a[href^="mailto:"]'));
+assert.ok(contact.querySelector('button[title="Copy email"]'));
+assert.ok(document.querySelector('footer a[href="#intro"]'));
 assert.ok(document.querySelector('meta[property="og:image"]'));
 assert.ok(
   !document.querySelector('img[src*="banner1"]'),
