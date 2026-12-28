@@ -10,6 +10,8 @@
   color: var(--muted-foreground);
 }
 .key {
+  --lift: perspective(180px) translateY(-3px) rotateX(-9deg) rotateY(14deg)
+    rotateZ(-5deg);
   position: relative;
   display: grid;
   place-items: center;
@@ -70,8 +72,7 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .row:is(:hover, :focus-visible) .key {
-    transform: perspective(180px) translateY(-3px) rotateX(-9deg) rotateY(14deg)
-      rotateZ(-5deg);
+    transform: var(--lift);
     box-shadow:
       0 0 0 1px #0002,
       0 3px 0 var(--edge, #bababa),

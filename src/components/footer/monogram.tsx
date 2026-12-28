@@ -2,19 +2,23 @@
 import { useRef, useEffect } from "react";
 import styles from "./Footer.module.css";
 
+export function drawStrokes(node: Element) {
+  return Array.from(node.querySelectorAll("path"), (path, i) => {
+    path.getAnimations().forEach((animation) => animation.cancel());
+    return path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+      duration: [530, 230, 580, 260][i],
+      delay: [0, 460, 565, 1000][i],
+      easing: "cubic-bezier(.38,.05,.28,1)",
+      fill: "backwards",
+    });
+  });
+}
 export function Monogram() {
   const mark = useRef<SVGSVGElement>(null);
   function draw() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    mark.current?.querySelectorAll("path").forEach((path, i) => {
-      path.getAnimations().forEach((animation) => animation.cancel());
-      path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-        duration: [530, 230, 580, 260][i],
-        delay: [0, 460, 565, 1000][i],
-        easing: "cubic-bezier(.38,.05,.28,1)",
-        fill: "backwards",
-      });
-    });
+    if (mark.current && !mark.current.hasAttribute("data-inspected"))
+      drawStrokes(mark.current);
   }
   useEffect(() => {
     const observer = new IntersectionObserver(

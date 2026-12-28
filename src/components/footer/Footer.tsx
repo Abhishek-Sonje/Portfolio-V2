@@ -1,4 +1,5 @@
 ﻿import { ReturnArrow } from "@/components/ui/action-icons";
+import { UnderTheHood } from "./under-the-hood";
 import { SourceLink } from "./source-link";
 import { HERO } from "@/lib/data";
 import { SoundToggle } from "@/components/ui/sound-toggle";
@@ -12,6 +13,7 @@ export default function Footer() {
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <SoundToggle />
+          <UnderTheHood />
           <SourceLink />
           <a
             href="#intro"
