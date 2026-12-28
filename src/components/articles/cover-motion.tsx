@@ -9,6 +9,7 @@ export function CoverMotion({ href }: { href: string }) {
       aria-hidden="true"
       className={styles.motion}
       viewBox="0 0 340 58"
+      preserveAspectRatio="none"
       fill="none"
     >
       {voice ? (
