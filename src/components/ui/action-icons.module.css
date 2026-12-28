@@ -1,0 +1,60 @@
+.mail {
+  overflow: visible;
+}
+.mail path {
+  transform-origin: 12px 7px;
+  transition: transform 210ms ease-out;
+}
+.external,
+.back {
+  overflow: hidden;
+}
+.external g {
+  transition: transform 245ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.sheets g,
+.sheets rect {
+  transition:
+    transform 180ms ease-out,
+    opacity 130ms;
+  transform-origin: center;
+}
+.sheets > path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 180ms ease-out;
+}
+.sheets[data-copied="true"] g {
+  transform: scale(0.65);
+  opacity: 0;
+}
+.sheets[data-copied="true"] > path {
+  stroke-dashoffset: 0;
+  transition-delay: 65ms;
+}
+.back {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .mail path {
+    transform: scaleY(-0.92);
+  }
+  :is(a, button):hover .external g {
+    transform: translate(22px, -22px);
+  }
+  button:hover .sheets rect {
+    transform: translate(1px, 1px);
+  }
+  a:hover .back path {
+    animation: lift 320ms ease-out;
+  }
+}
+@keyframes lift {
+  25% {
+    transform: translateY(2px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}

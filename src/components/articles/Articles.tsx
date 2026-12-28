@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ExternalArrow } from "@/components/ui/action-icons";
+import { ArrowRight } from "lucide-react";
 import Section from "@/components/layout/Section";
 import { ARTICLES } from "@/lib/data";
 import type { Article } from "@/types";
 
 function ArticleCard({ article }: { article: Article }) {
   const external = article.kind === "external";
-  const Arrow = external ? ArrowUpRight : ArrowRight;
+  const Arrow = external ? ExternalArrow : ArrowRight;
   return (
     <article className="min-w-0">
       <Link

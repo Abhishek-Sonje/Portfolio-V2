@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ExternalArrow } from "@/components/ui/action-icons";
 import { FaGithub } from "react-icons/fa6";
 import { PROJECTS, PROFILE } from "@/lib/data";
 import Section from "@/components/layout/Section";
@@ -21,7 +21,7 @@ function ProjectLinks({ project }: { project: Project }) {
     {
       href: project.live,
       label: `Live site for ${project.title}`,
-      icon: ArrowUpRight,
+      icon: ExternalArrow,
     },
   ];
 
@@ -89,7 +89,7 @@ export default function Projects() {
           className="inline-flex items-center gap-1 py-1 text-xs text-muted-foreground hover:text-foreground"
         >
           All repositories
-          <ArrowUpRight className="size-3.5" />
+          <ExternalArrow className="size-3.5" />
         </a>
       }
     >

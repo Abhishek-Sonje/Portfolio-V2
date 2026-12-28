@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { Envelope, ExternalArrow } from "@/components/ui/action-icons";
 import { PROFILE } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { CopyEmail } from "@/components/footer/copy-email";
@@ -14,9 +14,9 @@ export function Contact() {
       <div className="flex flex-wrap items-center gap-3">
         <Button asChild>
           <a href={`mailto:${PROFILE.email}`}>
-            <Mail />
+            <Envelope />
             Email me
-            <ArrowUpRight />
+            <ExternalArrow />
           </a>
         </Button>
         <CopyEmail email={PROFILE.email} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Sheets } from "@/components/ui/action-icons";
 import { Button } from "@/components/ui/button";
 
 export function CopyEmail({ email }: { email: string }) {
@@ -28,7 +28,7 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <div>
       <Button variant="ghost" onClick={copy}>
-        {status === "copied" ? <Check /> : <Copy />}
+        <Sheets copied={status === "copied"} />
         <span aria-live="polite">
           {status === "copied" ? "Email copied" : "Copy email"}
         </span>

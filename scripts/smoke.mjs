@@ -46,7 +46,7 @@ for (const label of ["Source code for Peek", "Live site for Peek"]) {
 }
 assert.equal(
   document.querySelectorAll(
-    '#projects a[aria-label^="Live site for "] svg.lucide-arrow-up-right',
+    '#projects a[aria-label^="Live site for "] svg[aria-hidden="true"]',
   ).length,
   3,
 );

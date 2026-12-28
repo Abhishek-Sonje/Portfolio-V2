@@ -1,4 +1,4 @@
-﻿import { ArrowUp } from "lucide-react";
+﻿import { ReturnArrow } from "@/components/ui/action-icons";
 import { FOOTER_QUOTE, HERO, PROFILE } from "@/lib/data";
 import { SoundToggle } from "@/components/ui/sound-toggle";
 import styles from "./Footer.module.css";
@@ -41,7 +41,7 @@ export default function Footer() {
             className="inline-flex items-center gap-1.5 py-2 hover:text-foreground"
           >
             Back to top
-            <ArrowUp className="size-3.5" />
+            <ReturnArrow />
           </a>
         </div>
       </div>

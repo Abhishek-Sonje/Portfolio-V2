@@ -1,5 +1,6 @@
 ﻿import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { Envelope, ExternalArrow } from "@/components/ui/action-icons";
+import { ArrowDown } from "lucide-react";
 import { BIO, HERO, PROFILE, RESUME_URL } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/hero/social-links";
@@ -31,7 +32,7 @@ export default function Hero() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button asChild>
           <a href={`mailto:${PROFILE.email}`}>
-            <Mail />
+            <Envelope />
             Email me
           </a>
         </Button>
@@ -43,7 +44,7 @@ export default function Hero() {
             className="group"
           >
             Resume
-            <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+            <ExternalArrow />
           </a>
         </Button>
         <SocialLinks />
