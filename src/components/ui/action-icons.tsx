@@ -1,3 +1,4 @@
+import { useId } from "react";
 import styles from "./action-icons.module.css";
 
 const stroke = {
@@ -11,10 +12,36 @@ const stroke = {
 } as const;
 
 export function Envelope() {
+  const pocket = useId();
   return (
     <svg {...stroke} className={styles.mail}>
-      <rect x="2" y="5" width="20" height="15" rx="3" />
-      <path d="M3 7 11 13 Q12 13.7 13 13 L21 7" />
+      <defs>
+        <clipPath id={pocket}>
+          <path d="M2 0H22V5L13.5 11Q12 12 10.5 11L2 5Z" />
+        </clipPath>
+      </defs>
+      <g className={styles.envelope}>
+        <path className={styles.seam} d="M2 7Q2 5 4 5H20Q22 5 22 7" />
+        <path className={styles.flap} d="M2 7L10.5 13Q12 14 13.5 13L22 7" />
+        <g clipPath={`url(#${pocket})`}>
+          <g className={styles.letter} stroke="none">
+            <rect
+              x="5"
+              y="4.5"
+              width="14"
+              height="13"
+              rx="1.5"
+              fill="currentColor"
+            />
+            <path
+              d="M8.5 8H15.5M8.5 11H13"
+              stroke="var(--primary)"
+              strokeWidth="1.4"
+            />
+          </g>
+        </g>
+        <path d="M2 7V18Q2 20 4 20H20Q22 20 22 18V7L13.5 13Q12 14 10.5 13Z" />
+      </g>
     </svg>
   );
 }
