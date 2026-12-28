@@ -29,11 +29,21 @@ export default function ArticlePage({
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
+          "@id": absoluteUrl(article.href) + "#post",
+          url: absoluteUrl(article.href),
+          isPartOf: {
+            "@type": "WebSite",
+            "@id": SEO_IDS.website,
+            url: SITE_URL,
+            name: SITE_NAME,
+          },
+          inLanguage: "en",
           headline: article.title,
           description: article.subtitle,
           datePublished: article.date,
           mainEntityOfPage: absoluteUrl(article.href),
-          image: absoluteUrl(article.socialImage),
+          image: [absoluteUrl(article.image), absoluteUrl(article.socialImage)],
+          publisher: { "@id": SEO_IDS.person },
           author: {
             "@type": "Person",
             "@id": SEO_IDS.person,
@@ -56,7 +66,13 @@ export default function ArticlePage({
           {article.subtitle}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-b pb-7 text-sm max-[370px]:gap-x-2 max-[370px]:text-xs text-muted-foreground">
-          <span className="font-medium text-foreground">{SITE_NAME}</span>
+          <Link
+            href="/"
+            rel="author"
+            className="font-medium text-foreground hover:underline"
+          >
+            {SITE_NAME}
+          </Link>
           <time dateTime={article.date}>{date}</time>
           <span>{article.minutes} min read</span>
         </div>

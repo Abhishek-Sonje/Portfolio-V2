@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    qualities: [75, 85],
+    // Include the portrait at 1x and 2x, plus narrow one-column cards.
+    imageSizes: [32, 48, 64, 80, 96, 128, 160, 256, 320, 384, 480],
     remotePatterns: [
       {
         protocol: "https",

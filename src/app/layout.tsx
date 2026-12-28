@@ -6,8 +6,15 @@ import Footer from "@/components/footer/Footer";
 import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { InteractionSounds } from "@/components/providers/interaction-sounds";
-import { SOCIAL_LINKS, STACK_ITEMS } from "@/lib/data";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
+import { SOCIAL_LINKS } from "@/lib/data";
+import {
+  FEED_ALTERNATE,
+  PROFILE_CARD,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -19,19 +26,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: `${SITE_NAME} Portfolio`,
   title: {
-    default: SITE_TITLE,
+    default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    SITE_NAME,
-    "Full-Stack Developer",
-    "Software Engineer",
-    "Web Developer",
-    "Developer Tools",
-    "Backend Systems",
-    ...STACK_ITEMS.map((item) => item.name),
-  ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -41,6 +39,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     types: {
+      ...FEED_ALTERNATE,
       "text/markdown": [
         { url: "/llms.txt", title: `${SITE_NAME} AI content index` },
         { url: "/portfolio.md", title: `${SITE_NAME} portfolio in Markdown` },
@@ -53,19 +52,11 @@ export const metadata: Metadata = {
     url: "/",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    siteName: `${SITE_NAME} Portfolio`,
+    siteName: SITE_NAME,
     firstName: "Abhishek",
     lastName: "Sonje",
     username: "Abhishek-Sonje",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: `${SITE_NAME}, Full-Stack Developer`,
-      },
-    ],
+    images: [PROFILE_CARD],
   },
   twitter: {
     card: "summary_large_image",
@@ -73,18 +64,14 @@ export const metadata: Metadata = {
     creator: "@Abhi_SDev",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [{ url: "/og-image.png", alt: SITE_TITLE }],
+    images: [PROFILE_CARD],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
   formatDetection: {
     email: false,

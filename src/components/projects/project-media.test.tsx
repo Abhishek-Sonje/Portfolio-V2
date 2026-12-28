@@ -6,6 +6,7 @@ import { getYouTubeEmbedUrl, ProjectMedia } from "./project-media";
 const project = {
   title: "Archie CLI",
   image: "/projects/archieImg.webp",
+  imageAlt: "Archie architecture diagram",
   live: "https://archie.abhisheksonje.online",
   github: "https://github.com/Abhishek-Sonje/archie",
 };

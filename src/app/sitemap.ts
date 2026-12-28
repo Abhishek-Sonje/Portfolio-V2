@@ -6,23 +6,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      changeFrequency: "monthly",
-      priority: 1,
       images: [
         absoluteUrl(HERO.avatarSrc),
         ...PROJECTS.map((project) => absoluteUrl(project.image)),
+        ...ARTICLES.map((article) => absoluteUrl(article.image)),
       ],
     },
     ...ARTICLES.filter((article) => article.kind === "internal").map(
       (article) => ({
         url: absoluteUrl(article.href),
-        images: [absoluteUrl(article.socialImage)],
+        images: [absoluteUrl(article.image), absoluteUrl(article.socialImage)],
       }),
     ),
-    {
-      url: `${SITE_URL}/portfolio.md`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
   ];
 }

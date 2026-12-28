@@ -7,6 +7,19 @@ assert.equal(response.status, 200, "Home route must succeed");
 const html = await response.text();
 const { document } = new JSDOM(html).window;
 
+assert.equal(document.title, "Abhishek Sonje");
+assert.match(
+  document.head.querySelector('meta[property="og:title"]').content,
+  /Software Engineer/,
+);
+assert.match(
+  document.head.querySelector('meta[name="robots"]').content,
+  /max-image-preview:large/,
+);
+assert.ok(
+  document.querySelector("#experience [role=region] li"),
+  "Work details must be present in the initial HTML",
+);
 assert.equal(document.querySelectorAll("h1").length, 1);
 assert.equal(document.querySelector("h1")?.textContent, "Abhishek Sonje");
 for (const id of [
@@ -26,7 +39,7 @@ assert.deepEqual(
 );
 const [peekCard] = cards;
 assert.ok(peekCard?.querySelector('button[aria-label="Play demo for Peek"]'));
-assert.ok(peekCard?.querySelector('img[src*="peek.png"]'));
+assert.ok(peekCard?.querySelector('img[src*="peek.webp"]'));
 assert.ok(
   document
     .getElementById("experience")
@@ -104,7 +117,7 @@ for (const anchor of document.querySelectorAll('a[target="_blank"]')) {
 }
 
 const resources = new Set([
-  "/projects/peek.png",
+  "/projects/peek.webp",
   ...Array.from(document.querySelectorAll("img[src]"), (image) =>
     image.getAttribute("src"),
   ),
@@ -148,18 +161,62 @@ assert.equal(
 );
 assert.equal(article.querySelectorAll("main figure fieldset").length, 2);
 assert.ok(article.querySelector('main a[href="/#articles"]'));
-const preview = new URL(
-  article.querySelector('meta[property="og:image"]').content,
+for (const [page, path] of [
+  [document, "/og-image.png"],
+  [article, "/blog/voice-ai-social.png"],
+]) {
+  const og = (key) =>
+    page.head.querySelector(`meta[property="og:image${key}"]`).content;
+  const image = new URL(og(""));
+  assert.equal(image.origin, new URL(articleUrl).origin);
+  assert.equal(image.pathname, path);
+  assert.equal(
+    page.head.querySelector('meta[name="twitter:image"]').content,
+    image.href,
+  );
+  assert.ok(og(":alt"));
+  const response = await fetch(new URL(image.pathname + image.search, base));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "image/png");
+  const png = Buffer.from(await response.arrayBuffer());
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.equal(og(":width"), "1200");
+  assert.equal(og(":height"), "630");
+  assert.equal(
+    page.head.querySelector('link[type="application/rss+xml"]').href,
+    "https://www.abhisheksonje.online/feed.xml",
+  );
+}
+
+const markdown = await fetch(new URL("/portfolio.md", base));
+assert.match(
+  markdown.headers.get("link"),
+  /<https:\/\/www\.abhisheksonje\.online\/>; rel="canonical"/,
 );
-assert.equal(preview.pathname, "/blog/voice-ai-social.png");
-assert.equal((await fetch(new URL(preview.pathname, base))).status, 200);
+const sitemap = await fetch(new URL("/sitemap.xml", base));
+const xml = new JSDOM(await sitemap.text(), { contentType: "application/xml" })
+  .window.document;
+assert.deepEqual(
+  [...xml.querySelectorAll("url > loc")].map((loc) => loc.textContent),
+  ["https://www.abhisheksonje.online", articleUrl],
+);
+const feed = await fetch(new URL("/feed.xml", base));
+assert.match(feed.headers.get("content-type"), /^application\/rss\+xml/);
+const rss = new JSDOM(await feed.text(), { contentType: "application/xml" })
+  .window.document;
+assert.ok(
+  [...rss.querySelectorAll("item > link")].some(
+    (link) => link.textContent === articleUrl,
+  ),
+);
 
 const discoveryRoutes = [
   ["/sitemap.xml", articleUrl],
   ["/llms.txt", articleUrl],
   ["/portfolio.md", articleUrl],
   ["/robots.txt", "Sitemap: https://www.abhisheksonje.online/sitemap.xml"],
-  ["/sitemap.xml", "https://www.abhisheksonje.online/portfolio.md"],
+  ["/sitemap.xml", "https://www.abhisheksonje.online/projects/peek.webp"],
   ["/llms.txt", "Complete portfolio profile"],
   ["/portfolio.md", "## Work experience"],
 ];

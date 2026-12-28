@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HERO } from "@/lib/data";
 import styles from "./portraits.module.css";
 
-const photos = [HERO.avatarSrc, "/avatar1.png", "/xProfile.webp"];
+const photos = [HERO.avatarSrc, "/avatar1.webp", "/xProfile.webp"];
 export function Portraits() {
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState<number>();
@@ -40,6 +40,7 @@ export function Portraits() {
         <Image
           key={src}
           src={src}
+          quality={85}
           alt={i === current ? HERO.name : ""}
           width={80}
           height={80}

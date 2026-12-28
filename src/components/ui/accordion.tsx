@@ -60,10 +60,16 @@ export function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none"
+      forceMount
+      className="group/panel text-sm"
       {...props}
     >
-      <div className={cn("pb-6", className)}>{children}</div>
+      {/* Keep the details in server HTML. Animate a child so Radix can measure the panel independently. */}
+      <div className="grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-200 ease-out [@media(scripting:enabled)]:group-data-[state=closed]/panel:invisible [@media(scripting:enabled)]:group-data-[state=closed]/panel:grid-rows-[0fr] motion-reduce:transition-none">
+        <div className="min-h-0 overflow-hidden">
+          <div className={cn("pb-6", className)}>{children}</div>
+        </div>
+      </div>
     </AccordionPrimitive.Content>
   );
 }

@@ -2,27 +2,41 @@ import type { Metadata } from "next";
 import type { InternalArticle } from "@/types";
 import {
   ARTICLES,
-  BIO,
   EXPERIENCE,
   HERO,
   OPEN_SOURCE,
   PROFILE,
   PROJECTS,
+  RESUME_URL,
   SOCIAL_LINKS,
-  STACK_ITEMS,
+  STACK_GROUPS,
 } from "@/lib/data";
 
 export const SITE_URL = "https://www.abhisheksonje.online";
-export const SITE_NAME = "Abhishek Sonje";
-export const SITE_TITLE = "Abhishek Sonje — Full-Stack Developer";
+export const SITE_NAME = HERO.name;
+export const SITE_TITLE = `${SITE_NAME} — ${HERO.role}`;
 export const SITE_DESCRIPTION =
-  "Abhishek Sonje is a full-stack developer building web products, developer tools, and backend systems with Next.js, TypeScript, Node.js, and Go.";
+  "Abhishek Sonje is a software engineer building voice AI apps and developer tools in TypeScript, Python and Go. His projects include Peek and Archie CLI.";
+
+export const FEED_ALTERNATE = {
+  "application/rss+xml": [
+    { url: "/feed.xml", title: `${SITE_NAME} — Engineering notes` },
+  ],
+};
+
+export const PROFILE_CARD = {
+  url: absoluteUrl("/og-image.png?v=3"),
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: `${SITE_NAME}, ${HERO.role}, with a white line drawing of a pavilion on black`,
+};
 
 export const SEO_IDS = {
   website: `${SITE_URL}/#website`,
   person: `${SITE_URL}/#person`,
   profilePage: `${SITE_URL}/#profile-page`,
-  projects: `${SITE_URL}/#selected-projects`,
+  projects: `${SITE_URL}/#projects`,
 } as const;
 
 export function absoluteUrl(path: string) {
@@ -31,7 +45,14 @@ export function absoluteUrl(path: string) {
 
 export function getPortfolioJsonLd() {
   const sameAs = SOCIAL_LINKS.map((social) => social.href);
-  const knowsAbout = STACK_ITEMS.map((item) => item.name);
+  const knowsAbout = STACK_GROUPS.flatMap((group) => group.items);
+  const writing = ARTICLES.map((article) => ({
+    "@type": "BlogPosting",
+    "@id": absoluteUrl(article.href) + "#post",
+    url: absoluteUrl(article.href),
+    headline: article.title,
+    author: { "@id": SEO_IDS.person },
+  }));
 
   return {
     "@context": "https://schema.org",
@@ -52,14 +73,15 @@ export function getPortfolioJsonLd() {
         alternateName: "Abhishek-Sonje",
         url: SITE_URL,
         image: absoluteUrl(HERO.avatarSrc),
-        description: BIO,
-        jobTitle: HERO.tagline,
+        description: SITE_DESCRIPTION,
+        jobTitle: HERO.role,
+        mainEntityOfPage: { "@id": SEO_IDS.profilePage },
         email: `mailto:${PROFILE.email}`,
         sameAs,
         knowsAbout,
         hasOccupation: {
           "@type": "Occupation",
-          name: "Full-Stack Developer",
+          name: HERO.role,
           skills: knowsAbout.join(", "),
         },
       },
@@ -72,6 +94,12 @@ export function getPortfolioJsonLd() {
         inLanguage: "en",
         isPartOf: { "@id": SEO_IDS.website },
         mainEntity: { "@id": SEO_IDS.person },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl(HERO.avatarSrc),
+        },
+        mentions: [{ "@id": SEO_IDS.projects }, ...writing],
+        relatedLink: OPEN_SOURCE.map(({ prUrl }) => prUrl),
       },
       {
         "@type": "ItemList",
@@ -88,7 +116,8 @@ export function getPortfolioJsonLd() {
             codeRepository: project.github,
             url: project.live ?? project.github,
             image: absoluteUrl(project.image),
-            programmingLanguage: project.stack,
+            programmingLanguage: project.languages,
+            keywords: project.stack,
             author: { "@id": SEO_IDS.person },
           },
         })),
@@ -116,17 +145,23 @@ export function articleMetadata({
   socialImage,
 }: InternalArticle): Metadata {
   const images = [
-    { url: absoluteUrl(socialImage), width: 1200, height: 630, alt: title },
+    {
+      url: absoluteUrl(socialImage),
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: title,
+    },
   ];
   return {
     title,
     description,
-    alternates: { canonical: href },
+    alternates: { canonical: href, types: FEED_ALTERNATE },
     openGraph: {
       type: "article",
       siteName: SITE_NAME,
       locale: "en_US",
-      authors: [SITE_NAME],
+      authors: [SITE_URL],
       title,
       description,
       url: href,
@@ -149,13 +184,13 @@ export function getLlmsText() {
 
 > ${SITE_DESCRIPTION}
 
-This is the official portfolio of ${HERO.name}. The canonical website is ${SITE_URL}.
+This is the official portfolio of ${HERO.name}.
 
 ## Primary resources
 
 - ${markdownLink("Complete portfolio profile", `${SITE_URL}/portfolio.md`)}: Work experience, selected projects, open-source work, skills, and contact details in Markdown.
-- ${markdownLink("Portfolio website", SITE_URL)}: Human-readable portfolio with the same source data.
-- ${markdownLink("Résumé", absoluteUrl("/Abhishek_Sonje_Resume.pdf"))}: Current résumé in PDF format.
+- ${markdownLink("Portfolio website", SITE_URL)}: Projects, work experience and contact information.
+- ${markdownLink("Résumé", RESUME_URL)}: Résumé on Google Drive.
 - ${markdownLink("Source code", PROFILE.source)}: Source repository for this portfolio.
 
 ## Writing
@@ -165,6 +200,10 @@ ${writingLinks()}
 ## Selected projects
 
 ${PROJECTS.map((project) => `- ${markdownLink(project.title, project.live ?? project.github)}: ${project.summary}`).join("\n")}
+
+## Open source
+
+${OPEN_SOURCE.map((item) => `- ${markdownLink(item.org, item.prUrl)}: ${item.summary}`).join("\n")}
 
 ## Contact
 
@@ -176,9 +215,7 @@ ${SOCIAL_LINKS.map((social) => `- ${social.label}: ${social.href}`).join("\n")}
 export function getPortfolioMarkdown() {
   return `# ${HERO.name}
 
-${HERO.tagline}
-
-${BIO}
+${SITE_DESCRIPTION}
 
 Canonical website: ${SITE_URL}
 
@@ -189,7 +226,7 @@ ${EXPERIENCE.map(
 
 - Period: ${item.period}
 - Work arrangement: ${item.type}
-- Technologies: ${item.stack?.join(", ") ?? "Not specified"}
+- Technologies: ${item.stack.join(", ")}
 
 ${item.points.map((point) => `- ${point}`).join("\n")}`,
 ).join("\n\n")}
@@ -209,8 +246,7 @@ ${project.description}
 
 - Category: ${project.category ?? "Software project"}
 - Technologies: ${project.stack.join(", ")}
-- Source: ${project.github}
-${project.live ? `- Live site: ${project.live}` : ""}`,
+- Source: ${project.github}${project.live ? `\n- Live site: ${project.live}` : ""}${project.video ? `\n- Demo: ${project.video}` : ""}`,
 ).join("\n\n")}
 
 ## Open source
@@ -226,13 +262,13 @@ ${item.summary}
 
 ## Skills
 
-${STACK_ITEMS.map((item) => `- ${markdownLink(item.name, item.url)}`).join("\n")}
+${STACK_GROUPS.map((group) => `- ${group.label}: ${group.items.join(", ")}`).join("\n")}
 
 ## Contact and profiles
 
 - Email: ${PROFILE.email}
 ${SOCIAL_LINKS.map((social) => `- ${social.label}: ${social.href}`).join("\n")}
-- Résumé: ${absoluteUrl("/Abhishek_Sonje_Resume.pdf")}
+- Résumé: ${RESUME_URL}
 - Portfolio source: ${PROFILE.source}
 `;
 }

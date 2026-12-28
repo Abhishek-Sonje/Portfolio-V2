@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  .points li {
+  [role="region"][data-state="open"] .points li {
     animation: appear 190ms ease-out backwards;
     animation-delay: calc(var(--line) * 22ms);
   }

@@ -31,6 +31,7 @@ function ArticleCard({ article }: { article: Article }) {
         >
           <Image
             src={article.image}
+            quality={85}
             alt={article.imageAlt}
             width={1280}
             height={720}

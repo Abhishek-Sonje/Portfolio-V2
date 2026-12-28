@@ -14,7 +14,7 @@ import {
 
 type ProjectMediaData = Pick<
   Project,
-  "title" | "image" | "live" | "github" | "video" | "preview"
+  "title" | "image" | "imageAlt" | "live" | "github" | "video" | "preview"
 >;
 
 const imageSizes = "(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw";
@@ -89,7 +89,8 @@ function Artwork({
     <>
       <Image
         src={project.image}
-        alt=""
+        quality={85}
+        alt={project.imageAlt}
         fill
         sizes={imageSizes}
         className="object-cover"

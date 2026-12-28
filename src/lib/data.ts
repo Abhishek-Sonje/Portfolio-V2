@@ -9,10 +9,11 @@ import {
 } from "../types";
 
 export const BIO =
-  "I build developer tools, explore voice AI, and occasionally spend an unreasonable amount of time getting a small interaction right.";
+  "I’m a software engineer working on voice AI and command-line tools. I spend an unreasonable amount of time getting small interactions right.";
 
 export const HERO = {
   name: "Abhishek Sonje",
+  role: "Software Engineer",
   tagline: "Engineer · Craftsman · Polymath",
   avatarSrc: "/profile.webp",
 };
@@ -61,7 +62,7 @@ export const SOCIAL_LINKS = [
     href: "https://www.linkedin.com/in/abhishek-sonje-83a333209",
     icon: "linkedin",
     handle: HERO.tagline,
-    description: "Full-Stack Developer | DSA | Solving Problems",
+    description: "Software Engineer | DSA | Solving Problems",
     preview: {
       avatarSrc: HERO.avatarSrc,
       bannerSrc: "/linkedInBanner.webp",
@@ -101,7 +102,7 @@ export const VOICE_AI: InternalArticle = {
   href: "/blog/cancelling-a-voice-ai-response",
   image: "/blog/voice-ai.webp",
   socialImage: "/blog/voice-ai-social.png",
-  imageAlt: "",
+  imageAlt: "An audio waveform interrupted as a caller starts speaking",
   date: "2026-12-28",
   minutes: 7,
 };
@@ -170,7 +171,9 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/Abhishek-Sonje/peek",
     live: "https://peek-teleprompter.vercel.app/",
     highlight: "Windows beta",
-    image: "/projects/peek.png",
+    image: "/projects/peek.webp",
+    imageAlt: "Peek displaying a script just above a video call on a laptop",
+    languages: ["TypeScript", "Python"],
     preview: "peek",
     category: "Desktop app",
     video: "https://youtu.be/aDCmT1u1_GU",
@@ -186,6 +189,8 @@ export const PROJECTS: Project[] = [
     live: "https://chalk-ai.vercel.app",
     highlight: "Gemini 2.5 Flash",
     image: "/projects/chalk-cover.webp",
+    imageAlt: "A light bulb sketched on the ChalkAI whiteboard",
+    languages: ["TypeScript"],
     preview: "chalk",
     category: "AI-powered EdTech Tool",
     video: "https://youtu.be/Fqv5-POVw6s",
@@ -201,6 +206,8 @@ export const PROJECTS: Project[] = [
     live: "https://archie.abhisheksonje.online",
     highlight: "250+ npm downloads",
     image: "/projects/archie-cover.webp",
+    imageAlt: "Archie turning layers of code into an architecture diagram",
+    languages: ["TypeScript"],
     preview: "archie",
     category: "Developer Tool",
   },
@@ -215,6 +222,9 @@ export const PROJECTS: Project[] = [
     live: null,
     highlight: "Built from scratch in WSL2",
     image: "/projects/octo-cover.webp",
+    imageAlt:
+      "Local and remote Octo terminals showing the same command and output",
+    languages: ["Go"],
     preview: "octo",
     category: "CLI Tool",
   },
@@ -370,7 +380,7 @@ export const OPEN_SOURCE: OpenSourceContribution[] = [
     repo: "livekit/agents",
     summary: "Audio cleanup when speech recognition stops",
     brand: "livekit",
-    logo: "/logos/livekit.png",
+    logo: "/logos/livekit.webp",
     prUrl: "https://github.com/livekit/agents/pull/9569",
   },
   {

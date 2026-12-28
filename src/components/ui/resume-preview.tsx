@@ -14,7 +14,7 @@ export function ResumePreview({ children }: { children: ReactElement }) {
         className="bg-transparent p-0"
       >
         <Image
-          src="/resume-preview.png"
+          src="/resume-preview.webp"
           alt="Résumé preview"
           width={317}
           height={410}

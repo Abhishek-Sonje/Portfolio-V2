@@ -53,6 +53,8 @@ export type Project = {
   subtitle: string;
   description: string;
   stack: string[];
+  languages: string[];
+  imageAlt: string;
   github: string;
   live: string | null;
   highlight: string;
