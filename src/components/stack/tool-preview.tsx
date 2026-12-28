@@ -1,10 +1,29 @@
 "use client";
-import { useRef, useState, useEffect, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  useEffect,
+  type ReactNode,
+} from "react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+
+const Tools = createContext<{
+  active: string | null;
+  setActive: React.Dispatch<React.SetStateAction<string | null>>;
+} | null>(null);
+
+export function ToolGroup({ children }: { children: ReactNode }) {
+  const [active, setActive] = useState<string | null>(null);
+  return (
+    <Tools.Provider value={{ active, setActive }}>{children}</Tools.Provider>
+  );
+}
 
 export function ToolPreview({
   name,
@@ -15,7 +34,14 @@ export function ToolPreview({
   icon: ReactNode;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const { active, setActive } = useContext(Tools)!;
+  const open = active === name;
+  function setOpen(next: boolean) {
+    setActive((previous) =>
+      next ? name : previous === name ? null : previous,
+    );
+  }
+  const keyboard = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pinned = useRef(false);
   function cancel() {
@@ -38,12 +64,18 @@ export function ToolPreview({
         className="rounded-md hover:bg-accent data-[state=open]:bg-accent"
         onPointerEnter={(e) => {
           cancel();
-          if (e.pointerType === "mouse")
-            timer.current = setTimeout(() => setOpen(true), 160);
+          if (e.pointerType === "mouse" && !open)
+            timer.current = setTimeout(() => {
+              pinned.current = false;
+              setOpen(true);
+            }, 160);
         }}
         onPointerLeave={leave}
-        onFocus={(e) => {
-          if (e.currentTarget.matches(":focus-visible")) setOpen(true);
+        onPointerDown={() => {
+          keyboard.current = false;
+        }}
+        onKeyDown={(e) => {
+          keyboard.current = e.key === "Enter" || e.key === " ";
         }}
       >
         {icon}
@@ -53,8 +85,13 @@ export function ToolPreview({
         side="top"
         sideOffset={6}
         className="w-fit max-w-[min(17rem,90vw)] p-3 text-xs shadow-lg"
-        onOpenAutoFocus={(e) => e.preventDefault()}
-        onCloseAutoFocus={(e) => e.preventDefault()}
+        onOpenAutoFocus={(e) => {
+          if (!keyboard.current) e.preventDefault();
+        }}
+        onCloseAutoFocus={(e) => {
+          if (!keyboard.current) e.preventDefault();
+          keyboard.current = false;
+        }}
         onPointerEnter={cancel}
         onPointerLeave={leave}
       >
