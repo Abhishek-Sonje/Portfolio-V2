@@ -28,6 +28,7 @@
   background: var(--muted);
 }
 .target {
+  border-radius: 12px;
   outline: 1px dashed var(--ring);
   outline-offset: 6px;
 }

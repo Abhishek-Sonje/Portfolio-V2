@@ -73,10 +73,12 @@ function inspect(node: HTMLElement, duration: number) {
 }
 
 export function UnderTheHood() {
-  const path = usePathname();
+  return usePathname() === "/" ? <InspectorTrigger /> : null;
+}
+function InspectorTrigger() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  if (path !== "/") return null;
+
   function close() {
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
@@ -121,14 +123,24 @@ function Inspector({ close }: { close: () => void }) {
   useEffect(() => {
     const node = document.querySelector<HTMLElement>(sample.selector);
     if (!node) return;
-    const frame = node.hasAttribute("data-scene") ? node.parentElement! : node;
+    const frame = node.hasAttribute("data-scene")
+      ? (node.closest("article") ?? node)
+      : node;
     const rect = frame.getBoundingClientRect();
     const top =
       window.scrollY +
       rect.top -
       (window.innerHeight - (dock.current?.offsetHeight ?? 0) - rect.height) /
         2;
-    window.scrollTo({ top: top - 16, behavior: "instant" });
+    const heading = node.closest("section")?.getBoundingClientRect();
+    const alignHeading =
+      heading &&
+      rect.bottom - heading.top + 90 + (dock.current?.offsetHeight ?? 0) <
+        window.innerHeight;
+    window.scrollTo({
+      top: alignHeading ? window.scrollY + heading.top - 60 : top - 16,
+      behavior: "instant",
+    });
     frame.setAttribute("data-inspected", "");
     frame.classList.add(styles.target);
     seek.current = inspect(node, sample.duration);
@@ -219,7 +231,7 @@ function Inspector({ close }: { close: () => void }) {
             setValue(Number(e.target.value) / 1000);
           }}
         />
-        <span className="font-mono text-[11px] tabular-nums">
+        <span className="w-24 text-right font-mono text-[11px] tabular-nums">
           {Math.round(value * sample.duration)} / {sample.duration} ms
         </span>
       </div>
