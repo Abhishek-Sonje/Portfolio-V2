@@ -8,3 +8,34 @@
     transparent
   );
 }
+
+.marker {
+  position: absolute;
+  pointer-events: none;
+  bottom: 5px;
+  height: 2px;
+  left: calc(var(--center, 20px) - 8px);
+  right: calc(100% - var(--center, 20px) - 8px);
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0;
+}
+.marker[data-visible="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .links {
+    --lead: 200ms;
+    --follow: 280ms;
+  }
+  .links[data-direction="left"] {
+    --lead: 280ms;
+    --follow: 200ms;
+  }
+  .marker {
+    transition:
+      left var(--follow) cubic-bezier(0.22, 0.75, 0.22, 1),
+      right var(--lead) cubic-bezier(0.22, 0.75, 0.22, 1),
+      opacity 140ms;
+  }
+}
