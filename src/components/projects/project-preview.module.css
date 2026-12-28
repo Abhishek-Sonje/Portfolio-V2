@@ -99,7 +99,7 @@
   font-weight: 550;
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
-  .preview {
+  .preview[data-inspecting="false"] {
     display: none;
   }
 }

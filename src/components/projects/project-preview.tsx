@@ -3,12 +3,14 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { paper, scenes, type SceneName } from "./project-scenes";
+import {
+  previewDuration as duration,
+  previewDelay as hoverDelay,
+} from "./preview-timing";
 import styles from "./project-preview.module.css";
 
 const motionQuery =
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
-const duration = 2100;
-const hoverDelay = 90;
 
 export function ProjectPreview({
   name,
@@ -20,6 +22,18 @@ export function ProjectPreview({
   const layer = useRef<HTMLSpanElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [active, setActive] = useState(false);
+  const [inspection, setInspection] = useState<number | null>(null);
+  const value = inspection ?? progress;
+  const visible = active || inspection !== null;
+  useEffect(() => {
+    const node = layer.current;
+    if (!node) return;
+    function seek(event: Event) {
+      setInspection((event as CustomEvent<number | null>).detail);
+    }
+    node.addEventListener("portfolio:seek", seek);
+    return () => node.removeEventListener("portfolio:seek", seek);
+  }, []);
 
   useEffect(() => {
     // Listen on the whole card, including the text below the artwork.
@@ -119,10 +133,11 @@ export function ProjectPreview({
       aria-hidden="true"
       className={styles.preview}
       data-scene={name}
-      data-active={active}
+      data-active={visible}
+      data-inspecting={inspection !== null}
       onTransitionEnd={(event) => {
         if (
-          !active &&
+          !visible &&
           event.target === event.currentTarget &&
           event.propertyName === "opacity"
         )
@@ -130,19 +145,16 @@ export function ProjectPreview({
       }}
       style={{ backgroundColor: paper[name] }}
     >
-      {progress !== null && (
+      {value !== null && (
         <>
           <svg className={styles.art} viewBox="0 0 480 270">
             <g transform="translate(240 114)">
-              <Scene progress={progress} />
+              <Scene progress={value} />
             </g>
           </svg>
           <span className={styles.track}>
             <span className={styles.ticks} />
-            <span
-              className={styles.head}
-              style={{ left: `${progress * 100}%` }}
-            />
+            <span className={styles.head} style={{ left: `${value * 100}%` }} />
           </span>
           {action && (
             <span className={styles.action}>
