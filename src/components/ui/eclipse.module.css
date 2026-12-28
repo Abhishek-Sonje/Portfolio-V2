@@ -1,0 +1,34 @@
+.disc {
+  transform-origin: center;
+  transform: scale(0.66);
+}
+.shadow {
+  transform: translateX(17px);
+}
+:global(.dark) .disc {
+  transform: none;
+}
+:global(.dark) .rays {
+  opacity: 0;
+}
+:global(.dark) .shadow {
+  transform: translate(5px, -4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eclipse:is(:hover, :focus-within) .shadow {
+    animation: cross 360ms ease-out;
+  }
+  :global(.dark) .eclipse:is(:hover, :focus-within) .shadow {
+    animation: reveal 360ms ease-out;
+  }
+  @keyframes cross {
+    from {
+      transform: translate(5px, -4px);
+    }
+  }
+  @keyframes reveal {
+    from {
+      transform: translate(17px, -4px);
+    }
+  }
+}
