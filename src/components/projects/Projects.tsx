@@ -1,5 +1,5 @@
 import { ExternalArrow } from "@/components/ui/action-icons";
-import { FaGithub } from "react-icons/fa6";
+import { GithubMark } from "@/components/ui/github-mark";
 import { PROJECTS, PROFILE } from "@/lib/data";
 import Section from "@/components/layout/Section";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,7 +16,7 @@ function ProjectLinks({ project }: { project: Project }) {
     {
       href: project.github,
       label: `Source code for ${project.title}`,
-      icon: FaGithub,
+      icon: GithubMark,
     },
     {
       href: project.live,

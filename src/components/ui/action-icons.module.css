@@ -58,3 +58,19 @@
     transform: translateY(-3px);
   }
 }
+.tail {
+  transform-origin: 9px 19px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .tail {
+    animation: wave 440ms ease-in-out;
+  }
+}
+@keyframes wave {
+  30% {
+    transform: rotate(28deg);
+  }
+  65% {
+    transform: rotate(-12deg);
+  }
+}

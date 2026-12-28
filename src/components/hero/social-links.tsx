@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { GithubMark } from "@/components/ui/github-mark";
+import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { HERO, SOCIAL_LINKS } from "@/lib/data";
 import {
   SocialProfilePreview,
@@ -10,7 +11,7 @@ import {
 } from "@/components/hero/social-profile-preview";
 import { buttonVariants } from "@/components/ui/button";
 
-const icons = { github: FaGithub, linkedin: FaLinkedinIn, x: FaXTwitter };
+const icons = { github: GithubMark, linkedin: FaLinkedinIn, x: FaXTwitter };
 const EASE = [0.22, 1, 0.36, 1] as const;
 type Selection = {
   index: number;
