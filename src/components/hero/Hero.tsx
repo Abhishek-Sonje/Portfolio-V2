@@ -1,5 +1,5 @@
 ﻿import { ResumePreview } from "@/components/ui/resume-preview";
-import Image from "next/image";
+import { Portraits } from "./portraits";
 import { Envelope, ExternalArrow } from "@/components/ui/action-icons";
 import { ArrowDown } from "lucide-react";
 import { BIO, HERO, PROFILE, RESUME_URL } from "@/lib/data";
@@ -10,14 +10,7 @@ export default function Hero() {
   return (
     <header id="intro" className="scroll-mt-24 pt-12 pb-8 sm:pt-14">
       <div className="flex items-center gap-5">
-        <Image
-          src={HERO.avatarSrc}
-          alt={HERO.name}
-          width={80}
-          height={80}
-          preload
-          className="size-20 shrink-0 rounded-2xl bg-muted object-cover"
-        />
+        <Portraits />
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {HERO.name}

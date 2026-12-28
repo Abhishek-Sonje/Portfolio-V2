@@ -9,11 +9,11 @@ import {
 } from "../types";
 
 export const BIO =
-  "I love math and AI, and I enjoy reading, exploring creative ideas, and building useful things.";
+  "I build developer tools, explore voice AI, and occasionally spend an unreasonable amount of time getting a small interaction right.";
 
 export const HERO = {
   name: "Abhishek Sonje",
-  tagline: "Engineer . Craftsman . Polymath",
+  tagline: "Engineer · Craftsman · Polymath",
   avatarSrc: "/profile.webp",
 };
 

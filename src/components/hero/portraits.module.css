@@ -1,0 +1,43 @@
+.stack {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  isolation: isolate;
+}
+.stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  transform-origin: 50% 90%;
+  transition:
+    transform 290ms cubic-bezier(0.2, 0.8, 0.23, 1),
+    box-shadow 0.2s;
+}
+.stack [data-depth="0"] {
+  z-index: 2;
+}
+.stack [data-depth="1"],
+.stack [data-depth="2"] {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stack:hover img {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 4px 8px #0002;
+  }
+  .stack:hover [data-depth="1"] {
+    transform: translateX(5px) rotate(11deg) scale(0.96);
+  }
+  .stack:hover [data-depth="2"] {
+    transform: translateX(-5px) rotate(-11deg) scale(0.96);
+  }
+  .stack:hover [data-depth="0"] {
+    transform: translateY(-3px);
+  }
+}
