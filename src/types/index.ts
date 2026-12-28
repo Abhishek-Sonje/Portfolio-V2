@@ -76,15 +76,9 @@ export type StackGroup = {
 
 export type OpenSourceContribution = {
   org: string;
-  project: string;
   repo: string;
-  repoUrl: string;
-  role?: string;
-  period?: string;
-  author?: string;
-  mergedPRs?: number | string;
-  prUrl?: string;
-  stack?: string[];
+  summary: string;
+  brand: string;
   logo?: string;
-  active?: boolean;
+  prUrl: string;
 };

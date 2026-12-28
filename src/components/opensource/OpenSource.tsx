@@ -1,72 +1,66 @@
-﻿import Image from "next/image";
-import { ArrowUpRight, CodeXml, GitPullRequest } from "lucide-react";
+import Image from "next/image";
+import { ExternalArrow } from "@/components/ui/action-icons";
 import { OPEN_SOURCE } from "@/lib/data";
 import Section from "@/components/layout/Section";
-import { MergedCount } from "@/components/opensource/merged-count";
+import styles from "./contributions.module.css";
 
 export default function OpenSource() {
   return (
-    <Section id="open-source" title="Open source">
-      {OPEN_SOURCE.map((item) => (
-        <article
-          key={item.repo}
-          className="flex items-start gap-4 not-last:mb-6"
+    <Section
+      id="open-source"
+      title="Open source"
+      action={
+        <a
+          href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAbhishek-Sonje+is%3Apublic+-user%3AAbhishek-Sonje"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 py-1 text-xs text-muted-foreground hover:text-foreground"
         >
-          <span
-            aria-hidden="true"
-            className="flex size-12 shrink-0 items-center justify-center"
-          >
-            {item.logo ? (
-              <Image
-                src={item.logo}
-                alt=""
-                width={48}
-                height={36}
-                className="h-auto max-h-9 w-auto rounded-md"
-              />
-            ) : (
-              <CodeXml className="size-6 text-muted-foreground" />
-            )}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">
-                {item.project}
-                <span className="ml-2 text-sm font-normal text-muted-foreground">
-                  / {item.org}
-                </span>
-              </h3>
-              <a
-                href={item.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 py-1 text-xs text-muted-foreground hover:text-foreground"
-              >
-                Repository
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{item.role}</p>
-            <p className="mt-3 text-xs leading-6 text-muted-foreground">
-              {item.stack?.join(" · ")}
-            </p>
+          All contributions
+          <ExternalArrow className="size-3.5" />
+        </a>
+      }
+    >
+      <ul className="divide-y">
+        {OPEN_SOURCE.map((item) => (
+          <li key={item.repo}>
             <a
-              href={item.prUrl ?? item.repoUrl}
+              href={item.prUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-md py-2 text-sm font-medium text-link hover:underline"
+              className={styles.row}
             >
-              <GitPullRequest className="size-4" />
-              <MergedCount
-                repo={item.repo}
-                author={item.author}
-                fallback={item.mergedPRs}
-              />
-              <ArrowUpRight className="size-3.5" />
+              <span
+                aria-hidden="true"
+                className={styles.key}
+                data-brand={item.brand}
+              >
+                {item.logo ? (
+                  <Image
+                    src={item.logo}
+                    width={40}
+                    height={40}
+                    alt=""
+                    unoptimized
+                  />
+                ) : (
+                  <svg viewBox="0 0 24 24" className="size-6">
+                    <path
+                      d="M12 2 22 12 12 22 2 12Z"
+                      fill="none"
+                      stroke="white"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                )}
+              </span>
+              <span className="text-sm font-semibold">{item.org}</span>
+              <span className={styles.description}>{item.summary}</span>
+              <ExternalArrow className="size-4 text-muted-foreground" />
             </a>
-          </div>
-        </article>
-      ))}
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

@@ -24,3 +24,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Project marks
+
+The Open source list uses the GitHub avatars of [LiveKit](https://github.com/livekit) and [Bolna](https://github.com/bolna-ai), the existing Sugar Labs and Dreamshift assets, and the diamond shown in the [GitNexus header](https://github.com/abhigyanpatwari/GitNexus/blob/main/gitnexus-web/src/components/Header.tsx). Each mark identifies its respective project.

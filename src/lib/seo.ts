@@ -216,13 +216,12 @@ ${project.live ? `- Live site: ${project.live}` : ""}`,
 ## Open source
 
 ${OPEN_SOURCE.map(
-  (item) => `### ${item.project} — ${item.org}
+  (item) => `### ${item.org}
 
-- Role: ${item.role}
-- Repository: ${item.repoUrl}
-- Contributions: ${item.mergedPRs}
-- Merged pull requests: ${item.prUrl}
-- Technologies: ${item.stack?.join(", ") ?? "Not specified"}`,
+${item.summary}
+
+- Repository: https://github.com/${item.repo}
+- Contribution: ${item.prUrl}`,
 ).join("\n\n")}
 
 ## Skills
