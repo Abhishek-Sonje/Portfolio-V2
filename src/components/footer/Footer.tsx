@@ -11,7 +11,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {HERO.name}
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-wrap items-center justify-between gap-1 sm:w-auto sm:gap-3">
           <SoundToggle />
           <UnderTheHood />
           <SourceLink />

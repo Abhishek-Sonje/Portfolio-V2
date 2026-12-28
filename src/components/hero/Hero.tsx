@@ -15,7 +15,7 @@ export default function Hero() {
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {HERO.name}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-2 text-sm text-muted-foreground max-[370px]:text-[11px] sm:text-base">
             {HERO.tagline}
           </p>
         </div>

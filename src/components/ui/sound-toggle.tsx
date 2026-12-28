@@ -58,7 +58,7 @@ export function SoundToggle() {
         ))}
         {!enabled && <line x1="4" y1="16" x2="16" y2="4" strokeWidth="1.6" />}
       </svg>
-      <span>Interface sounds</span>
+      <span className="hidden sm:inline">Interface sounds</span>
     </Button>
   );
 }
