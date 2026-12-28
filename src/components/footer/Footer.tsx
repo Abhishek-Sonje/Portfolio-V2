@@ -1,5 +1,6 @@
 ﻿import { ReturnArrow } from "@/components/ui/action-icons";
-import { HERO, PROFILE } from "@/lib/data";
+import { SourceLink } from "./source-link";
+import { HERO } from "@/lib/data";
 import { SoundToggle } from "@/components/ui/sound-toggle";
 
 export default function Footer() {
@@ -11,14 +12,7 @@ export default function Footer() {
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <SoundToggle />
-          <a
-            href={PROFILE.source}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-2 hover:text-foreground"
-          >
-            View source
-          </a>
+          <SourceLink />
           <a
             href="#intro"
             className="inline-flex items-center gap-1.5 py-2 hover:text-foreground"

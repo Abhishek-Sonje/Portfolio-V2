@@ -10,3 +10,13 @@
     width: 88px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    animation: split 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes split {
+    from {
+      transform: translateY(var(--offset));
+    }
+  }
+}
