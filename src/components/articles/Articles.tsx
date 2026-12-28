@@ -1,4 +1,4 @@
-import { CoverMotion } from "./cover-motion";
+import styles from "./covers.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalArrow } from "@/components/ui/action-icons";
@@ -21,9 +21,14 @@ function ArticleCard({ article }: { article: Article }) {
             ? `Read ${article.title} on ${article.publication} (opens in a new tab)`
             : `Read ${article.title}`
         }
-        className="group/article flex h-full flex-col overflow-hidden rounded-xl border bg-card"
+        className={styles.page + " group/article block h-full rounded-xl"}
       >
-        <div className="relative">
+        <div
+          className={
+            styles.sheet +
+            " flex h-full flex-col overflow-hidden rounded-xl border bg-card"
+          }
+        >
           <Image
             src={article.image}
             alt={article.imageAlt}
@@ -32,20 +37,21 @@ function ArticleCard({ article }: { article: Article }) {
             sizes="(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw"
             className="aspect-video w-full object-contain"
           />
-          <CoverMotion href={article.href} />
-        </div>
-        <div className="flex flex-1 flex-col p-4">
-          <h3 className="font-semibold tracking-tight">{article.title}</h3>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            {article.summary}
-          </p>
-          <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-medium text-link">
-            {external ? `Read on ${article.publication}` : "Read article"}
-            <Arrow
-              aria-hidden="true"
-              className="size-3.5 transition-transform group-hover/article:translate-x-0.5 group-focus-visible/article:translate-x-0.5 motion-reduce:transition-none"
-            />
-          </span>
+          <div className="flex flex-1 flex-col p-4">
+            <h3 className="font-semibold tracking-tight">{article.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {article.summary}
+            </p>
+            <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-medium text-link">
+              <span className={styles.read}>
+                {external ? `Read on ${article.publication}` : "Read article"}
+              </span>
+              <Arrow
+                aria-hidden="true"
+                className="size-3.5 transition-transform group-hover/article:translate-x-0.5 group-focus-visible/article:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </span>
+          </div>
         </div>
       </Link>
     </article>
