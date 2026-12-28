@@ -358,7 +358,16 @@ export const STACK_GROUPS: StackGroup[] = [
   },
   {
     label: "Tools",
-    items: ["Git / GitHub", "Postman", "Go", "Python", "Java", "C"],
+    items: [
+      "Git / GitHub",
+      "Postman",
+      "Go",
+      "Python",
+      "Java",
+      "C",
+      "Electron",
+      "WebSocket",
+    ],
   },
 ];
 
