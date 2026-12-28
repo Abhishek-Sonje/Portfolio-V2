@@ -44,6 +44,7 @@ export async function playThemeDrop() {
       envelope.disconnect();
     };
     oscillator.start(now);
+    window.dispatchEvent(new Event("portfolio:sound"));
     oscillator.stop(now + DROP.duration);
   } catch {
     // Audio support and device permissions must never block a theme change.

@@ -86,6 +86,7 @@ export async function playInteractionClick() {
 
     noise.start(now);
     tone.start(now);
+    window.dispatchEvent(new Event("portfolio:sound"));
     noise.stop(now + CLICK.noiseDuration);
     tone.stop(now + CLICK.duration);
   } catch {

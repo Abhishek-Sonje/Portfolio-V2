@@ -1,13 +1,33 @@
 "use client";
 
-import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useSoundPreference } from "@/hooks/use-sound-preference";
 import { playInteractionClick } from "@/lib/interaction-sound";
 
 export function SoundToggle() {
   const { enabled, setEnabled } = useSoundPreference();
-  const Icon = enabled ? Volume2 : VolumeX;
+  const bars = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const pulse = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      bars.current?.querySelectorAll("path").forEach((bar, i) => {
+        bar.getAnimations().forEach((animation) => animation.cancel());
+        bar.animate(
+          {
+            transform: [
+              "scaleY(1)",
+              "scaleY(" + (i === 1 ? 1.2 : 1.9) + ")",
+              "scaleY(1)",
+            ],
+          },
+          { duration: 240, delay: i * 34, easing: "ease-out" },
+        );
+      });
+    };
+    window.addEventListener("portfolio:sound", pulse);
+    return () => window.removeEventListener("portfolio:sound", pulse);
+  }, []);
   return (
     <Button
       variant="ghost"
@@ -21,8 +41,24 @@ export function SoundToggle() {
       }}
       className="gap-1.5 px-2 text-xs"
     >
-      <Icon />
-      <span>Sound {enabled ? "on" : "off"}</span>
+      <svg
+        ref={bars}
+        aria-hidden="true"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      >
+        {[4, 7, 3].map((height, i) => (
+          <path
+            key={i}
+            style={{ transformOrigin: "center" }}
+            d={`M${4 + i * 6} ${10 - (enabled ? height : 1)}v${enabled ? 2 * height : 2}`}
+          />
+        ))}
+        {!enabled && <line x1="4" y1="16" x2="16" y2="4" strokeWidth="1.6" />}
+      </svg>
+      <span>Interface sounds</span>
     </Button>
   );
 }
