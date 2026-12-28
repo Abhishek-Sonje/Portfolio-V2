@@ -1,5 +1,6 @@
 ﻿import Image from "next/image";
-import { Building2 } from "lucide-react";
+import type { CSSProperties } from "react";
+import styles from "./Experience.module.css";
 import { EXPERIENCE } from "@/lib/data";
 import Section from "@/components/layout/Section";
 import {
@@ -27,10 +28,12 @@ export default function Experience() {
                   />
                 ) : (
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card">
-                    <Building2
+                    <span
+                      className="text-base font-semibold"
                       aria-hidden="true"
-                      className="size-5 text-muted-foreground"
-                    />
+                    >
+                      {item.company[0]}
+                    </span>
                   </span>
                 )}
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:justify-between sm:gap-4">
@@ -43,16 +46,25 @@ export default function Experience() {
                     </span>
                   </span>
                   <span className="text-xs leading-6 text-muted-foreground sm:text-right">
-                    <span className="block tabular-nums">{item.period}</span>
+                    <span className="block font-mono tabular-nums">
+                      {item.period}
+                    </span>
                     <span className="hidden sm:block">{item.type}</span>
                   </span>
                 </span>
               </span>
             </AccordionTrigger>
             <AccordionContent className="px-2 sm:pl-17">
-              <ul className="list-disc space-y-2 pl-4 leading-6 text-muted-foreground">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
+              <ul
+                className={
+                  styles.points +
+                  " list-disc space-y-2 pl-4 leading-6 text-muted-foreground"
+                }
+              >
+                {item.points.map((point, i) => (
+                  <li key={point} style={{ "--line": i } as CSSProperties}>
+                    {point}
+                  </li>
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-6 text-muted-foreground">

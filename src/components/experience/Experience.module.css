@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  .points li {
+    animation: appear 190ms ease-out backwards;
+    animation-delay: calc(var(--line) * 22ms);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}
