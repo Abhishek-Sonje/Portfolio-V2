@@ -58,6 +58,7 @@ export type Project = {
   highlight: string;
   image: string;
   video?: ProjectVideo;
+  preview?: "peek" | "chalk" | "archie" | "octo";
   category?: string;
   logo?: string;
 };

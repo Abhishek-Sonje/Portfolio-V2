@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProjectPreview } from "./project-preview";
 import { Play, X } from "lucide-react";
 import { useId } from "react";
 import type { Project } from "@/types";
@@ -13,7 +14,7 @@ import {
 
 type ProjectMediaData = Pick<
   Project,
-  "title" | "image" | "live" | "github" | "video"
+  "title" | "image" | "live" | "github" | "video" | "preview"
 >;
 
 const imageSizes = "(min-width: 768px) 340px, (min-width: 640px) 45vw, 90vw";
@@ -91,8 +92,16 @@ function Artwork({
         alt=""
         fill
         sizes={imageSizes}
-        className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:pointer-fine:group-hover/media:scale-[1.025]"
+        className="object-cover"
       />
+      {project.preview && (
+        <ProjectPreview
+          name={project.preview}
+          action={
+            hasVideo ? undefined : project.live ? "Visit site" : "View source"
+          }
+        />
+      )}
       {hasVideo && (
         <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md bg-background px-2.5 py-1.5 text-xs font-medium text-foreground">
           <Play aria-hidden="true" className="size-3.5" />
@@ -104,7 +113,7 @@ function Artwork({
 }
 
 const mediaClassName =
-  "group/media relative block aspect-video w-full cursor-pointer overflow-hidden bg-muted text-left outline-none after:pointer-events-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring";
+  "relative block aspect-video w-full cursor-pointer overflow-hidden bg-muted text-left outline-none after:pointer-events-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring";
 
 export function ProjectMedia({ project }: { project: ProjectMediaData }) {
   const videoTitleId = useId();
