@@ -1,4 +1,5 @@
-﻿import Image from "next/image";
+﻿import { ResumePreview } from "@/components/ui/resume-preview";
+import Image from "next/image";
 import { Envelope, ExternalArrow } from "@/components/ui/action-icons";
 import { ArrowDown } from "lucide-react";
 import { BIO, HERO, PROFILE, RESUME_URL } from "@/lib/data";
@@ -36,17 +37,19 @@ export default function Hero() {
             Email me
           </a>
         </Button>
-        <Button asChild variant="outline">
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group"
-          >
-            Resume
-            <ExternalArrow />
-          </a>
-        </Button>
+        <ResumePreview>
+          <Button asChild variant="outline">
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group"
+            >
+              Resume
+              <ExternalArrow />
+            </a>
+          </Button>
+        </ResumePreview>
         <SocialLinks />
       </div>
       <a

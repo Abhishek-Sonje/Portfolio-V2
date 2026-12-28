@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NAVIGATION } from "@/lib/data";
+import { ResumePreview } from "@/components/ui/resume-preview";
 import styles from "./Navbar.module.css";
 
 export function NavLinks() {
@@ -66,23 +67,30 @@ export function NavLinks() {
       onBlur={() => setPreview(undefined)}
       onPointerLeave={() => setPreview(undefined)}
     >
-      {NAVIGATION.map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          aria-current={active === item.href ? "location" : undefined}
-          className="rounded-md px-1 py-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:text-foreground sm:px-0 sm:text-sm"
-          onPointerEnter={(e) => {
-            if (e.pointerType === "mouse") setPreview(item.href);
-          }}
-          onFocus={(e) => {
-            if (e.currentTarget.matches(":focus-visible"))
-              setPreview(item.href);
-          }}
-        >
-          {item.label}
-        </a>
-      ))}
+      {NAVIGATION.map((item) => {
+        const link = (
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={active === item.href ? "location" : undefined}
+            className="rounded-md px-1 py-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:text-foreground sm:px-0 sm:text-sm"
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setPreview(item.href);
+            }}
+            onFocus={(e) => {
+              if (e.currentTarget.matches(":focus-visible"))
+                setPreview(item.href);
+            }}
+          >
+            {item.label}
+          </a>
+        );
+        return item.href.startsWith("/#") ? (
+          link
+        ) : (
+          <ResumePreview key={item.href}>{link}</ResumePreview>
+        );
+      })}
       <span
         aria-hidden="true"
         className={styles.marker}
